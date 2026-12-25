@@ -3,7 +3,8 @@ if (typeof importScripts === 'function') importScripts('bookmarks.js');
 
 (() => {
   const api = globalThis.browser ?? globalThis.chrome;
-  const BROWSER = typeof globalThis.browser !== 'undefined' ? 'firefox' : 'chrome';
+  // Not `typeof browser`: Chromium browsers define it too.
+  const BROWSER = api.runtime.getURL('').startsWith('moz-extension://') ? 'firefox' : 'chrome';
   const { folderList, bookmarksOf } = globalThis.fnxBookmarks;
 
   const granted = async () => api.permissions.contains({ permissions: ['bookmarks'] });

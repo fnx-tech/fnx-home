@@ -5,7 +5,7 @@
   "sethome.section.lead": "Make fnx.tools the page your browser opens first.",
   "sethome.section.extension": "The extension opens fnx.tools in every new tab, even without a connection.",
   "sethome.store.chrome": "Chrome Web Store",
-  "sethome.store.edge": "Edge Add-ons",
+  "sethome.store.edge": "Chrome Web Store",
   "sethome.store.firefox": "Firefox Add-ons",
   "sethome.store.get": "Get the extension",
   "sethome.section.heading": "Set as homepage",
