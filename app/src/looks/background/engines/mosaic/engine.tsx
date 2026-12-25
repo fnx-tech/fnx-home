@@ -3,7 +3,7 @@ import { defineBackgroundEngine } from '../../backgroundEngine';
 import { MOSAIC_DEFAULTS, type MosaicValue, readMosaic, upgradeMosaic } from './mosaicValue';
 import { MosaicRender } from './Render';
 
-/** The page tiled with the pictures of a folder, one tile changing at a time. */
+/** The page tiled with the pictures of a folder (sample photos until one is chosen), one tile changing at a time. */
 export const engine = defineBackgroundEngine<MosaicValue>({
   id: 'mosaic',
   order: 50,
@@ -17,5 +17,4 @@ export const engine = defineBackgroundEngine<MosaicValue>({
   Render: MosaicRender,
   Preview: lazy(() => import('./Preview').then((m) => ({ default: m.MosaicPreview }))),
   usesColourMode: false,
-  isEmpty: (value) => value.folder?.id === undefined,
 });

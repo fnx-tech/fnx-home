@@ -20,5 +20,7 @@
   "ratio.label": "Tile shape",
   "size.label": "Tile size",
   "size.value": "about {count} across",
-  "grayscale.label": "Black and white"
+  "grayscale.label": "Black and white",
+  "samples.note": "Showing sample photos from Unsplash until you choose a folder.",
+  "samples.credits": "Photo credits"
 }

@@ -103,17 +103,15 @@ describe('the engine contract', () => {
     expect(engineSettings(videoEngine, wrap(videoEngine, { videos: [] }))).toEqual({ videos: [] });
   });
 
-  it('knows when static, video, slideshow and mosaic have nothing to show', () => {
+  it('knows when static, video and slideshow have nothing, and that mosaic never has to show', () => {
     expect(staticEngine.isEmpty?.({ pictures: [] })).toBe(true);
     expect(staticEngine.isEmpty?.({ pictures: [{ id: 'p', light: { url: 'https://example.com/a.jpg' } }] })).toBe(false);
     expect(videoEngine.isEmpty?.({ videos: [] })).toBe(true);
     expect(videoEngine.isEmpty?.({ videos: [{ id: 'v', file: 'f' }] })).toBe(false);
-    for (const id of ['slideshow', 'mosaic']) {
-      const engine = findEngine(id);
-      const folder = { id: 'f', name: 'Pics', count: 3 };
-      expect(engine?.isEmpty?.({ folder: undefined }), id).toBe(true);
-      expect(engine?.isEmpty?.({ folder }), id).toBe(false);
-    }
+    const folder = { id: 'f', name: 'Pics', count: 3 };
+    expect(findEngine('slideshow')?.isEmpty?.({ folder: undefined })).toBe(true);
+    expect(findEngine('slideshow')?.isEmpty?.({ folder })).toBe(false);
+    expect(mosaicEngine.isEmpty).toBeUndefined();
     expect(dayNight.isEmpty).toBeUndefined();
   });
 });

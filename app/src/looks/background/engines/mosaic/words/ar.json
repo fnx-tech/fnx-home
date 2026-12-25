@@ -20,5 +20,7 @@
   "ratio.label": "شكل البلاطة",
   "size.label": "حجم البلاطة",
   "size.value": "عدد البلاطات بالعرض: نحو {count}",
-  "grayscale.label": "أبيض وأسود"
+  "grayscale.label": "أبيض وأسود",
+  "samples.note": "تُعرض صور نموذجية من Unsplash إلى أن تختار مجلدًا.",
+  "samples.credits": "أصحاب الصور"
 }

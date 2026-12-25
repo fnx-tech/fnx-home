@@ -3,6 +3,7 @@ import { useFolderImages } from '../../../../platform/store/useFolderImages';
 import type { BackgroundPreviewProps } from '../../backgroundEngine';
 import { assignTiles } from './mosaicLayout';
 import { MOSAIC_DEFAULTS, type MosaicValue, ratioParts } from './mosaicValue';
+import { SAMPLE_URLS } from './samples';
 import { Tile } from './Tile';
 
 const PREVIEW_TILES = 12;
@@ -10,7 +11,8 @@ const PREVIEW_TILES = 12;
 /** A small fixed grid of the tiles, in the chosen shape. */
 export function MosaicPreview({ value: saved, isDark }: BackgroundPreviewProps<MosaicValue>) {
   const value = { ...MOSAIC_DEFAULTS, ...saved };
-  const { urls } = useFolderImages(value.folder?.id);
+  const { urls: folderUrls } = useFolderImages(value.folder?.id);
+  const urls = value.folder?.id === undefined ? SAMPLE_URLS : folderUrls;
   const cells = urls.length === 0 ? [] : assignTiles(PREVIEW_TILES, urls.length);
   const { w, h } = ratioParts(value.ratio);
   if (cells.length === 0) {

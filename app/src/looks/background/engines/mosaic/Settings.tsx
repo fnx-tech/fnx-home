@@ -1,4 +1,8 @@
 import {
+  Button,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
   Field,
   FieldLabel,
   Label,
@@ -9,6 +13,7 @@ import {
   SelectValue,
   Slider,
   Switch,
+  Text,
   ToggleGroup,
   ToggleGroupItem,
   useDeviceCapabilities,
@@ -29,8 +34,9 @@ import {
   SIZE_MIN,
   SIZE_STEP,
 } from './mosaicValue';
+import { SAMPLE_CREDITS } from './samples';
 
-/** The folder, the tile shape and size, how often a tile changes, and black and white. */
+/** The folder (with the sample photos' note and credits until one is chosen), the tile shape and size, how often a tile changes, and black and white. */
 export function MosaicSettings({ value: saved, onChange, t, language }: BackgroundSettingsProps<MosaicValue>) {
   const value = { ...MOSAIC_DEFAULTS, ...saved };
   const grayscaleId = useId();
@@ -57,6 +63,33 @@ export function MosaicSettings({ value: saved, onChange, t, language }: Backgrou
             failed: t('folder.failed'),
           }}
         />
+        {value.folder?.id === undefined && (
+          <>
+            <Text tone="muted" data-testid="samples-note">
+              {t('samples.note')}
+            </Text>
+            <Collapsible>
+              <CollapsibleTrigger asChild>
+                <Button variant="link" className="self-start">
+                  {t('samples.credits')}
+                </Button>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <ul className="flex flex-col gap-1" data-testid="samples-credits">
+                  {SAMPLE_CREDITS.map((credit) => (
+                    <li key={credit.file}>
+                      <Button asChild variant="link" size="xs">
+                        <a href={credit.page} target="_blank" rel="noreferrer noopener">
+                          {credit.photographer}
+                        </a>
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              </CollapsibleContent>
+            </Collapsible>
+          </>
+        )}
       </Field>
       <Field>
         <FieldLabel>{t('ratio.label')}</FieldLabel>

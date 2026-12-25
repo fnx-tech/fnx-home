@@ -4,13 +4,16 @@ import { useFolderImages } from '../../../../platform/store/useFolderImages';
 import type { BackgroundRenderProps } from '../../backgroundEngine';
 import { assignTiles, type Cell, changeTile, tileGrid } from './mosaicLayout';
 import { INTERVAL_MS, MOSAIC_DEFAULTS, type MosaicValue } from './mosaicValue';
+import { SAMPLE_URLS } from './samples';
 import { Tile } from './Tile';
 import { usePageVisible } from './usePageVisible';
 
 /** The page tiled with the folder's pictures, each shown once; one tile at a time takes a picture that is not on screen. */
 export function MosaicRender({ value: saved, isDark, reducedMotion }: BackgroundRenderProps<MosaicValue>) {
   const value = { ...MOSAIC_DEFAULTS, ...saved };
-  const { urls } = useFolderImages(value.folder?.id);
+  const { urls: folderUrls } = useFolderImages(value.folder?.id);
+  // A chosen folder never shows samples, not even while its pictures are not available.
+  const urls = value.folder?.id === undefined ? SAMPLE_URLS : folderUrls;
   const visible = usePageVisible();
   const { screenWidth, screenHeight } = useDeviceCapabilities();
   const grid = tileGrid(screenWidth, screenHeight, value.ratio, value.size);
