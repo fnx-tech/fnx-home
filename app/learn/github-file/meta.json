@@ -1,0 +1,18 @@
+{
+  "title": {
+    "en": "Show a GitHub file in an exam calendar widget",
+    "ar": "اعرض ملفًا على GitHub في بطاقة جدول الامتحانات"
+  },
+  "description": {
+    "en": "Step by step: keep your exam list in a file on GitHub, test the ready-made widget with it, and add it to your fnx.tools home screen.",
+    "ar": "خطوة بخطوة: احتفظ بقائمة امتحاناتك في ملف على GitHub، وجرّب البطاقة الجاهزة به، ثم أضفها إلى شاشتك الرئيسية في fnx.tools."
+  },
+  "ready": true,
+  "checked": "2026-12-25",
+  "outside": ["github.com", "raw.githubusercontent.com", "fnx-tech.github.io"],
+  "others": ["google-sheets", "back4app"],
+  "route": {
+    "en": "A drawing of the way: your exam list, a file in your GitHub repository, goes to the exam calendar on your fnx.tools page.",
+    "ar": "رسم للطريق: قائمة امتحاناتك، وهي ملف في مستودعك على GitHub، تصل إلى جدول الامتحانات في صفحتك على fnx.tools."
+  }
+}

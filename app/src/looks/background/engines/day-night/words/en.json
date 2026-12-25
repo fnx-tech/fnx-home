@@ -1,0 +1,16 @@
+{
+  "name": "Day and night",
+  "description": "A scene whose sky follows the hours of your day.",
+  "scenes": "Scenes",
+  "scene.garden": "Garden",
+  "scene.astrolabe": "Astrolabe",
+  "scene.tigris": "Tigris",
+  "scene.bauhaus": "Bauhaus",
+  "scene.ukiyo": "Misty mountains",
+  "scene.dunes": "Dunes",
+  "scene.city": "City lights",
+  "scene.aurora": "Aurora",
+  "timeline": "Time of day",
+  "sceneBy": "Scene by",
+  "sceneAuthor": "fnx.tools"
+}

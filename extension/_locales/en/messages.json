@@ -1,0 +1,8 @@
+{
+  "extName": { "message": "fnx.tools" },
+  "extDescription": { "message": "Opens fnx.tools in every new tab, and can show a bookmarks folder on the page if you allow it." },
+  "allowTitle": { "message": "Allow bookmarks?" },
+  "allowText": { "message": "fnx.tools can read the bookmarks in the folder you pick and show them as a strip on its page. It never changes or sends your bookmarks." },
+  "allowButton": { "message": "Allow bookmarks" },
+  "allowDone": { "message": "Done. You can go back to fnx.tools." }
+}

@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "welcome-2026-10",
+      "date": "2026-10-22",
+      "title": { "en": "Welcome to fnx.tools", "ar": "أهلاً بك في fnx.tools" },
+      "body": {
+        "en": "Your tools, in one place, working on your device.",
+        "ar": "أدواتك في مكان واحد، وتعمل على جهازك."
+      },
+      "link": "https://fnx.tools",
+      "endDate": "2026-12-31",
+      "pinned": true
+    }
+  ]
+}

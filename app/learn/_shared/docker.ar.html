@@ -1,0 +1,14 @@
+<li id="docker-install">
+  <p><strong>ثبّت <bdi>Docker</bdi>.</strong> يشغّل <bdi>Docker</bdi> خادمك داخل حاوية، وهي صندوق مغلق يعزله عن بقية جهازك. افتح صفحة نظامك واتبع خطواتها:</p>
+  <ul>
+    <li><strong>ويندوز:</strong> <a href="https://docs.docker.com/desktop/setup/install/windows-install/"><bdi>Docker Desktop</bdi> لويندوز</a>. يحتاج إلى <bdi>WSL</bdi> بإصدار 2.1.5 أو أحدث، وويندوز 10 بإصدار <bdi>22H2</bdi> أو ويندوز 11 بإصدار <bdi>23H2</bdi> أو أحدث، وذاكرة 8 غيغابايت، وتفعيل المحاكاة الافتراضية (<bdi>virtualisation</bdi>). يعمل مع ويندوز <bdi>Home</bdi> أيضا، فهو يشغّل حاويات لينكس فقط، وهذا كل ما يحتاجه هذا الدرس. وافق على اتفاقية خدمة اشتراك <bdi>Docker</bdi> عندما يُطلب منك ذلك.</li>
+    <li><strong>ماك:</strong> <a href="https://docs.docker.com/desktop/setup/install/mac-install/"><bdi>Docker Desktop</bdi> لماك</a>. يحتاج إلى أحدث إصدار من <bdi>macOS</bdi> أو أحد الإصدارين السابقين له، وذاكرة 4 غيغابايت. اسحب «<bdi>Docker.app</bdi>» إلى مجلد «<bdi>Applications</bdi>» ووافق على الاتفاقية.</li>
+    <li><strong>لينكس:</strong> <a href="https://docs.docker.com/engine/install/"><bdi>Docker Engine</bdi></a>، ولكل من <bdi>Ubuntu</bdi> و<bdi>Debian</bdi> و<bdi>Fedora</bdi> و<bdi>CentOS</bdi> و<bdi>RHEL</bdi> و<bdi>Rocky Linux</bdi> و<bdi>AlmaLinux</bdi> و<bdi>Oracle Linux</bdi> و<bdi>Raspberry Pi OS</bdi> صفحة خاصة. في <bdi>Ubuntu</bdi> (<a href="https://docs.docker.com/engine/install/ubuntu/">صفحته</a>: الإصدارات 26.10 و<bdi>26.04 LTS</bdi> و<bdi>24.04 LTS</bdi> و<bdi>22.04 LTS</bdi>) اتبع خطوات مستودع <bdi>apt</bdi>. وتذكر <bdi>Docker</bdi> أن البرنامج النصي <bdi><code dir="ltr">get.docker.com</code></bdi> مخصص للتجربة والتطوير فقط.</li>
+  </ul>
+  <p class="see"><strong>ما يجب أن تراه:</strong> تنتهي صفحة التثبيت الخاصة بنظامك دون أي خطأ. وفي ويندوز وماك تفتح نافذة <bdi>Docker Desktop</bdi>.</p>
+</li>
+<li id="docker-check">
+  <p><strong>تأكد أن <bdi>Docker</bdi> يعمل.</strong> افتح نافذة الأوامر (في ويندوز وماك شغّل <bdi>Docker Desktop</bdi> أولا) ونفّذ الأمر التالي. في لينكس يلزم كتابة <bdi><code>sudo</code></bdi> قبل كل أمر <bdi><code>docker</code></bdi> في هذا الدرس، هنا وفي الخطوات اللاحقة.</p>
+  <pre class="code"><code>docker run hello-world</code></pre>
+  <p class="see"><strong>ما يجب أن تراه:</strong> ينزّل <bdi>Docker</bdi> صورة اختبار صغيرة ويعرض رسالة قصيرة تفيد بأن التثبيت يعمل.</p>
+</li>

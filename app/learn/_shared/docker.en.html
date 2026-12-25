@@ -1,0 +1,14 @@
+<li id="docker-install">
+  <p><strong>Install Docker.</strong> Docker runs your server in a container, a sealed box that keeps it apart from the rest of your machine. Open the page for your system and follow it:</p>
+  <ul>
+    <li><strong>Windows:</strong> <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop for Windows</a>. It needs WSL 2.1.5 or later, Windows 10 22H2 or Windows 11 23H2 or newer, 8 GB of RAM and virtualisation turned on. Windows Home works: it runs Linux containers only, and that is all this tutorial uses. Accept the Docker Subscription Service Agreement when asked.</li>
+    <li><strong>macOS:</strong> <a href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop for Mac</a>. It needs the current macOS or one of the two before it, and 4 GB of RAM. Drag <strong>Docker.app</strong> to <strong>Applications</strong> and accept the agreement.</li>
+    <li><strong>Linux:</strong> <a href="https://docs.docker.com/engine/install/">Docker Engine</a>, with a page each for Ubuntu, Debian, Fedora, CentOS, RHEL, Rocky Linux, AlmaLinux, Oracle Linux and Raspberry Pi OS. On Ubuntu (<a href="https://docs.docker.com/engine/install/ubuntu/">its page</a>: 26.10, 26.04 LTS, 24.04 LTS or 22.04 LTS) use the apt repository steps; Docker says the <code>get.docker.com</code> script is only for testing and development.</li>
+  </ul>
+  <p class="see"><strong>What you should see:</strong> the install page for your system finishes without an error. On Windows and macOS, Docker Desktop opens.</p>
+</li>
+<li id="docker-check">
+  <p><strong>Check that Docker works.</strong> Open a terminal (on Windows and macOS, start Docker Desktop first) and run the command below. On Linux, every <code>docker</code> command in this tutorial needs <code>sudo</code> in front of it, here and in the later steps.</p>
+  <pre class="code"><code>docker run hello-world</code></pre>
+  <p class="see"><strong>What you should see:</strong> Docker downloads a tiny test image and prints a short message saying the install is working.</p>
+</li>

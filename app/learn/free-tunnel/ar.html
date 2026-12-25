@@ -1,0 +1,82 @@
+<p>ستحفظ جدول امتحانات بطاقتك على جهازك أنت، وتجعله متاحا على الإنترنت مجانا بواسطة <bdi>Tailscale Funnel</bdi>، دون شراء نطاق. يعمل الخادم (<bdi>PocketBase</bdi>) داخل حاوية <bdi>Docker</bdi>، فيبقى معزولا عن بقية جهازك. وسينتهي عنوانك بـ <bdi><code>.ts.net</code></bdi>.</p>
+<p>تحتاج إلى جهاز يبقى مشغّلا كلما استُخدمت البطاقة، ونحو 30 دقيقة. اقرأ حدود هذه الطريقة في آخر الصفحة قبل أن تبدأ، فلـ <bdi>Funnel</bdi> حدود حقيقية.</p>
+
+<ol class="steps">
+  <li id="ts-install">
+    <p><strong>ثبّت <bdi>Tailscale</bdi> وسجّل الدخول.</strong> نزّل تطبيق <bdi>Tailscale</bdi> لنظامك من <a href="https://tailscale.com/"><bdi>tailscale.com</bdi></a> وثبّته وسجّل الدخول. تحتاج إلى الإصدار 1.38.3 أو أحدث. الخطة الشخصية (<bdi>Personal</bdi>) بلا مقابل (حتى 6 مستخدمين وعدد غير محدود من أجهزتك)، وهي للاستخدام غير التجاري فقط، حسب <a href="https://tailscale.com/pricing">صفحة أسعار <bdi>Tailscale</bdi></a>.</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> جهازك ظاهر كمتصل في تطبيق <bdi>Tailscale</bdi>، وفي لوحة إدارة <bdi>Tailscale</bdi> على الويب.</p>
+  </li>
+  <li id="ts-settings">
+    <p><strong>اعرف ما يحتاجه <bdi>Funnel</bdi>.</strong> يحتاج <bdi>Funnel</bdi> إلى ثلاثة أمور في شبكتك (<bdi>tailnet</bdi>): تفعيل <bdi>MagicDNS</bdi>، وتفعيل شهادات <bdi>HTTPS</bdi>، ووجود السمة <bdi><code>funnel</code></bdi> في ملف سياسة الوصول (وهي موجودة افتراضيا لأعضاء شبكتك). لا حاجة إلى البحث عن هذه الإعدادات بنفسك: عندما تشغّل <bdi>Funnel</bdi> في الخطوات التالية تفتح <bdi>Tailscale</bdi> صفحة ويب تطلب موافقتك، وبموافقتك تُضاف الشهادات والسمة. والقائمة الكاملة في صفحة <bdi>Tailscale</bdi> بعنوان <a href="https://tailscale.com/kb/1223/funnel"><bdi>Tailscale Funnel</bdi></a>.</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> لا شيء تغيّره الآن. اقرأ الصفحة مرة واحدة ليكون لصفحة الموافقة في خطوة لاحقة معنى عندك.</p>
+  </li>
+  {{shared:docker}}
+  {{shared:pocketbase}}
+  <li id="funnel-run">
+    <p><strong>انشر <bdi>PocketBase</bdi> بواسطة <bdi>Funnel</bdi>.</strong> <bdi>PocketBase</bdi> متاح الآن على جهازك عند المنفذ 8090. نفّذ الأمر التالي في نافذة الأوامر. الخيار <bdi><code>--bg</code></bdi> يبقيه يعمل في الخلفية ويعيد تشغيله بعد إعادة تشغيل الجهاز.</p>
+    <pre class="code"><code>tailscale funnel --bg localhost:8090</code></pre>
+    <p>في المرة الأولى تفتح <bdi>Tailscale</bdi> صفحة ويب تطلب الموافقة، فوافق. يعمل <bdi>Funnel</bdi> على المنافذ 443 و8443 و10000 فقط، وعبر <bdi>https</bdi> فقط، وهذا الأمر يستخدم المنفذ 443.</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> السطر «<bdi>Available on the internet:</bdi>» وتحته عنوان مثل <bdi><code>https://my-machine.my-tailnet.ts.net</code></bdi> (اسم جهازك واسم شبكتك). ولرؤيته مرة أخرى لاحقا نفّذ الأمر التالي.</p>
+    <pre class="code"><code>tailscale funnel status</code></pre>
+  </li>
+  <li id="funnel-check">
+    <p><strong>تحقق من العنوان.</strong> انتظر حتى 10 دقائق في المرة الأولى، فقد يستغرق ظهور سجل <bdi>DNS</bdi> عام جديد هذه المدة. ثم افتح العنوان التالي في نافذة تصفح خاص، وضع عنوانك أنت من الخطوة السابقة:</p>
+    <pre class="code"><code>https://my-machine.my-tailnet.ts.net/api/collections/exams/records</code></pre>
+    <p class="see"><strong>ما يجب أن تراه:</strong> النص نفسه الذي رأيته في خطوة قواعد <bdi>PocketBase</bdi> (<bdi><code>items</code></bdi> و<bdi><code>page</code></bdi> و<bdi><code>perPage</code></bdi> و<bdi><code>totalItems</code></bdi> و<bdi><code>totalPages</code></bdi>)، وفي شريط العنوان رمز القفل.</p>
+  </li>
+  <li id="widget-declare">
+    <p><strong>أدرج العنوان في البطاقة.</strong> لا يحق للبطاقة الاتصال إلا بالعناوين المدرجة فيها، لذلك افعل هذا قبل أن تعطيها أي بيانات. افتح <a href="https://github.com/fnx-tech/fnx-home-widget-examples">مستودع الأمثلة</a> على <bdi>GitHub</bdi>، ثم المجلد <bdi><code>exam-calendar-free-tunnel</code></bdi>، ثم المجلد <bdi><code>dist</code></bdi> بداخله، ونزّل الملف <bdi><code>widget.js</code></bdi> إلى جهازك. افتحه في محرر نصوص عادي (لا في برنامج معالجة نصوص). سطره الأول طويل جدا ويبدأ بـ <bdi><code>/*! fnx-widget</code></bdi>. وتعديل <bdi><code>widget.json</code></bdi> لا يغيّر شيئا في الملف الذي نزّلته، لذلك عدّل <bdi><code>widget.js</code></bdi>. ابحث في سطره الأول عن هذا النص بالضبط:</p>
+    <pre class="code"><code>"address":"https://my-machine.my-tailnet.ts.net"</code></pre>
+    <p>واستبدل العنوان الذي بين علامتي التنصيص الثانيتين بعنوانك المنتهي بـ <bdi><code>.ts.net</code></bdi> (العنوان وحده، بدون أي مسار بعده). مثال:</p>
+    <pre class="code"><code>"address":"https://my-pc.my-tailnet.ts.net"</code></pre>
+    <p>احفظ الملف بالاسم نفسه. لا تغيّر شيئا آخر، وأبقِ السطر الأول سطرا واحدا.</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> ما زال السطر الأول يبدأ بـ <bdi><code>/*! fnx-widget</code></bdi> وينتهي بـ <bdi><code>*/</code></bdi>، وفيه عنوانك، ولم يعد فيه العنوان التجريبي <bdi><code>https://my-machine.my-tailnet.ts.net</code></bdi>.</p>
+  </li>
+  <li id="test-widget">
+    <p><strong>افتح البطاقة في صفحة الاختبار.</strong> افتح <a href="https://fnx-tech.github.io/fnx-home-widgets/test-page/index.html">صفحة اختبار البطاقات</a> (يرد رابطها في <a href="https://fnx-tech.github.io/fnx-home-widgets/rulebook/pages/ar.html">كتاب قواعد البطاقات</a>) وأسقط ملف <bdi><code>widget.js</code></bdi> الذي عدّلته على الصندوق المكتوب فيه «أسقط ملفات بطاقتك هنا، أو اخترها».</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> تظهر البطاقة بكل الأحجام التي تقدّمها، وفيها العبارة «افتح الإعدادات وأدخل عنوان البيانات لعرض الامتحانات.» لأنها لم تستلم بيانات بعد. وتُعرض نتائج الفحص تحت عنوان «الفحوص».</p>
+    <figure class="shot shot-test-page"><picture><source media="(max-width: 30rem) and (prefers-color-scheme: dark)" srcset="/learn/_shared/shots/test-page-narrow-ar-dark.webp" width="428" height="162" /><source media="(max-width: 30rem)" srcset="/learn/_shared/shots/test-page-narrow-ar-light.webp" width="428" height="162" /><source media="(prefers-color-scheme: dark)" srcset="/learn/_shared/shots/test-page-ar-dark.webp" /><img src="/learn/_shared/shots/test-page-ar-light.webp" alt="صفحة اختبار البطاقات تعرض جدول الامتحانات بأحجامه، وفي كلٍّ منها: «افتح الإعدادات وأدخل عنوان البيانات لعرض الامتحانات.»" width="672" height="274" loading="lazy" decoding="async" /></picture></figure>
+  </li>
+  <li id="test-settings">
+    <p><strong>زوّد البطاقة ببياناتك في صفحة الاختبار.</strong> في البطاقة افتح «الإعدادات» (<bdi>Settings</bdi>)، واكتب عنوان السجلات من <a href="#funnel-check">خطوة فحص العنوان</a> في الحقل «عنوان البيانات» (<bdi>Data address</bdi>)، ثم اضغط «حفظ» (<bdi>Save</bdi>). هذا هو عنوان السجلات كاملا، لذلك ينتهي بـ <bdi><code>/api/collections/exams/records</code></bdi>.</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> بعد لحظات تعرض البطاقة السجل <bdi><code>Course 1</code></bdi>. وهي تُخفي الامتحانات التي مضى تاريخها، فاستخدم تاريخا في المستقبل. تحتفظ صفحة الاختبار بهذه الإعدادات إلى أن تعيد تحميلها فقط.</p>
+  </li>
+  <li id="add-home">
+    <p><strong>أضف البطاقة إلى <bdi>fnx.tools</bdi> الخاص بك.</strong> افتح <bdi>fnx.tools</bdi> واضغط «تعديل الترتيب» ثم «إضافة بطاقة»، واختر تبويب «المتجر». اختر «إضافة من ملف» وحدّد الملف <bdi><code>widget.js</code></bdi> الذي عدّلته. لا تستخدم «إضافة من رابط»: فالرابط يعطيك الملف بدون عنوانك. اطّلع على صانع البطاقة والعناوين التي تتصل بها، واضغط «إضافة». أغلق النافذة واضغط «تعديل الترتيب» مرة أخرى للإنهاء. ثم افتح إعدادات البطاقة وأدخل القيمة نفسها التي أدخلتها في <a href="#test-settings">خطوة صفحة الاختبار</a>، واضغط «حفظ» (<bdi>Save</bdi>).</p>
+    <figure class="shot shot-store"><picture><source media="(max-width: 30rem) and (prefers-color-scheme: dark)" srcset="/learn/_shared/shots/store-narrow-ar-dark.webp" width="400" height="330" /><source media="(max-width: 30rem)" srcset="/learn/_shared/shots/store-narrow-ar-light.webp" width="400" height="330" /><source media="(prefers-color-scheme: dark)" srcset="/learn/_shared/shots/store-ar-dark.webp" /><img src="/learn/_shared/shots/store-ar-light.webp" alt="نافذة «إضافة بطاقة» في fnx.tools وفيها تبويب «المتجر» مفتوحًا، مع «إضافة من رابط» و«إضافة من ملف» و«إظهار البطاقات التجريبية»." width="640" height="328" loading="lazy" decoding="async" /></picture></figure>
+    <p class="see"><strong>ما يجب أن تراه:</strong> تظهر البطاقة على شاشتك الرئيسية وتعرض امتحاناتك.</p>
+  </li>
+</ol>
+
+<h2>حدود الطريقة المجانية</h2>
+<ul>
+  <li>العنوان اسم من <bdi><code>.ts.net</code></bdi> يتألف من اسم جهازك واسم شبكتك. ولا يمكنك استخدام نطاقك الخاص معه.</li>
+  <li>عرض النطاق الترددي (<bdi>bandwidth</bdi>) في <bdi>Funnel</bdi> محدود ولا يمكنك تغيير حدّه. وهو يناسب جدول امتحانات صغيرا لا استخداما كثيفا.</li>
+  <li>لا يمكن استخدام غير المنافذ 443 و8443 و10000، ولا يعمل إلا عبر <bdi>https</bdi>.</li>
+  <li>طلب الشهادة مرات كثيرة قد يبلغ حدود <bdi>Let</bdi>'<bdi>s Encrypt</bdi>، فلا تشغّل <bdi>Funnel</bdi> وتوقفه مرارا.</li>
+  <li>يجب أن يبقى الجهاز مشغّلا، و<bdi>Docker</bdi> و<bdi>Tailscale</bdi> يعملان، كلما استُخدمت البطاقة.</li>
+  <li>الخطة الشخصية (<bdi>Personal</bdi>) للاستخدام غير التجاري فقط.</li>
+</ul>
+
+<h2>إيقافه</h2>
+<p>نفّذ الأمر نفسه مرة أخرى وأضف <bdi><code>off</code></bdi> في آخره:</p>
+<pre class="code"><code>tailscale funnel --bg localhost:8090 off</code></pre>
+
+<h2>العناية بـ <bdi>PocketBase</bdi></h2>
+<p>بياناتك محفوظة في وحدة التخزين <bdi><code>pb_data</code></bdi> في <bdi>Docker</bdi>، وهي على هذا الجهاز وليست داخل الحاوية. للنسخ الاحتياطي: أوقف <bdi>PocketBase</bdi>، وانسخ مجلد بياناته إلى مجلد خاص بك، ثم شغّله من جديد. وصفحة <bdi>PocketBase</bdi> الخاصة بهذا الموضوع هي <a href="https://pocketbase.io/docs/going-to-production/"><bdi>Going to production</bdi></a>.</p>
+<pre class="code"><code>docker stop pocketbase</code></pre>
+<pre class="code"><code>docker cp pocketbase:/pb/pb_data ./pb_data-backup</code></pre>
+<pre class="code"><code>docker start pocketbase</code></pre>
+<p>ولتحديث <bdi>PocketBase</bdi> غيّر الرقم بعد <bdi><code>PB_VERSION=</code></bdi> في ملف <bdi><code>Dockerfile</code></bdi>، ثم ابنِ الصورة من جديد واستبدل الحاوية. وتحتفظ وحدة التخزين ببياناتك.</p>
+<pre class="code"><code>docker build -t pocketbase .</code></pre>
+<pre class="code"><code>docker stop pocketbase</code></pre>
+<pre class="code"><code>docker rm pocketbase</code></pre>
+<p>ثم نفّذ من جديد أمر <bdi><code>docker run</code></bdi> الوارد في خطوة <bdi>PocketBase</bdi>.</p>
+
+<h2>إذا لم تعمل</h2>
+<ul>
+  <li><strong>لا يُفتح العنوان.</strong> انتظر الدقائق العشر، ثم نفّذ <bdi><code>tailscale funnel status</code></bdi> لترى هل <bdi>Funnel</bdi> يعمل. ونفّذ <bdi><code>docker ps</code></bdi>: يجب أن تكون حاوية <bdi><code>pocketbase</code></bdi> بحالة <bdi><code>Up</code></bdi>.</li>
+  <li><strong>يظهر خطأ يفيد بأنك غير مسموح لك.</strong> قاعدة «<bdi>List</bdi>» في مجموعة <bdi><code>exams</code></bdi> ما زالت مقفلة. اجعلها فارغة.</li>
+  <li><strong>تقول البطاقة إنها لم تستطع تحميل الامتحانات.</strong> يجب أن يكون <bdi>Data address</bdi> عنوان السجلات كاملا، وأن يكون عنوانك المنتهي بـ <bdi><code>.ts.net</code></bdi> (بدون مسار) مكتوبا في السطر الأول من ملف <bdi><code>widget.js</code></bdi> الذي أضفته (<a href="#widget-declare">انظر الخطوة</a>).</li>
+  <li><strong>لا تعرض البطاقة شيئا.</strong> هي تُخفي الامتحانات التي مضى تاريخها، فأضف سجلا بتاريخ في المستقبل.</li>
+</ul>

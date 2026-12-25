@@ -1,0 +1,271 @@
+{
+  "generated": "2026-10-19T19:14:02.343Z",
+  "tools": [
+    {
+      "id": "audiomass",
+      "path": "/audiomass/",
+      "name": {
+        "en": "AudioMass",
+        "ar": "AudioMass"
+      },
+      "summary": {
+        "en": "Record, cut and convert audio in the browser.",
+        "ar": "سجّل الصوت وقصّه وحوّله بين الصيغ مباشرة من المتصفح."
+      },
+      "category": "everyday",
+      "kind": "source",
+      "source": "https://github.com/pkalogiros/AudioMass",
+      "license": "MIT",
+      "version": "2026-08-20-21f5ee1",
+      "updated": "2026-10-17",
+      "icon": "/tool-icons/audiomass.png"
+    },
+    {
+      "id": "bentopdf",
+      "path": "/bentopdf/",
+      "name": {
+        "en": "BentoPDF",
+        "ar": "BentoPDF"
+      },
+      "summary": {
+        "en": "Merge, split, compress and convert PDF files on your device.",
+        "ar": "ادمج ملفات PDF وقسّمها واضغطها وحوّلها على جهازك."
+      },
+      "category": "documents",
+      "kind": "source",
+      "source": "https://github.com/alam00000/bentopdf",
+      "license": "AGPL-3.0-only",
+      "version": "v2.8.8",
+      "updated": "2026-10-17",
+      "icon": "/tool-icons/bentopdf.svg"
+    },
+    {
+      "id": "cyberchef",
+      "path": "/cyberchef/",
+      "name": {
+        "en": "CyberChef",
+        "ar": "CyberChef"
+      },
+      "summary": {
+        "en": "Encode, decode, hash and encrypt text and files.",
+        "ar": "ترميز النصوص والملفات وفك ترميزها وتشفيرها واستخراج بصماتها."
+      },
+      "category": "security",
+      "kind": "hosted",
+      "source": "https://github.com/gchq/CyberChef",
+      "license": "Apache-2.0",
+      "version": "v11.5.0",
+      "updated": "2026-10-17",
+      "icon": "/tool-icons/cyberchef.png"
+    },
+    {
+      "id": "device-tests",
+      "path": "/device-tests/",
+      "name": {
+        "en": "Device tests",
+        "ar": "اختبارات الجهاز"
+      },
+      "summary": {
+        "en": "Check your screen, keyboard, mouse, touch, sound, camera, sensors and more, right in the browser.",
+        "ar": "افحص شاشتك ولوحة المفاتيح والفأرة واللمس والصوت والكاميرا والحساسات وغيرها من المتصفح مباشرة."
+      },
+      "category": "device-tests",
+      "kind": "ours",
+      "source": "https://github.com/fnx-tech/fnx-tools",
+      "license": "AGPL-3.0-only",
+      "version": "0.2.0",
+      "updated": "2026-12-21",
+      "icon": "/tool-icons/device-tests.svg"
+    },
+    {
+      "id": "drawdb",
+      "path": "/drawdb/",
+      "name": {
+        "en": "drawDB",
+        "ar": "drawDB"
+      },
+      "summary": {
+        "en": "Draw database tables and their links, then get the SQL.",
+        "ar": "صمّم جداول قاعدة البيانات وعلاقاتها بالرسم، ثم احصل على شيفرة SQL جاهزة."
+      },
+      "category": "diagrams",
+      "kind": "source",
+      "source": "https://github.com/drawdb-io/drawdb",
+      "license": "AGPL-3.0",
+      "version": "v1.8.2",
+      "updated": "2026-10-17",
+      "icon": "/tool-icons/drawdb.png"
+    },
+    {
+      "id": "drawio",
+      "path": "/drawio/",
+      "name": {
+        "en": "draw.io",
+        "ar": "draw.io"
+      },
+      "summary": {
+        "en": "Draw diagrams, flowcharts and org charts.",
+        "ar": "ارسم المخططات والمخططات الانسيابية والهياكل التنظيمية."
+      },
+      "category": "diagrams",
+      "kind": "hosted",
+      "source": "https://github.com/jgraph/drawio",
+      "license": "Apache-2.0",
+      "version": "v32.4.1",
+      "updated": "2026-10-17",
+      "icon": "/tool-icons/drawio.svg"
+    },
+    {
+      "id": "excalidraw",
+      "path": "/excalidraw/",
+      "name": {
+        "en": "Excalidraw",
+        "ar": "Excalidraw"
+      },
+      "summary": {
+        "en": "Sketch diagrams and ideas on a hand-drawn style whiteboard.",
+        "ar": "ارسم مخططاتك وأفكارك على لوحة بيضاء بأسلوب الرسم اليدوي."
+      },
+      "category": "diagrams",
+      "kind": "source",
+      "source": "https://github.com/excalidraw/excalidraw",
+      "license": "MIT",
+      "version": "v0.18.1",
+      "updated": "2026-10-17",
+      "icon": "/tool-icons/excalidraw.svg"
+    },
+    {
+      "id": "it-tools",
+      "path": "/it-tools/",
+      "name": {
+        "en": "IT Tools",
+        "ar": "IT Tools"
+      },
+      "summary": {
+        "en": "Hundreds of small tools for developers: converters, generators, formatters.",
+        "ar": "مئات الأدوات الصغيرة للمطوّرين: محوّلات ومولّدات ومنسّقات."
+      },
+      "category": "developers",
+      "kind": "source",
+      "source": "https://github.com/sharevb/it-tools",
+      "license": "GPL-3.0",
+      "version": "2026-10-18-bb00dcb",
+      "updated": "2026-10-19",
+      "icon": "/tool-icons/it-tools.svg"
+    },
+    {
+      "id": "livecodes",
+      "path": "/livecodes/",
+      "name": {
+        "en": "LiveCodes",
+        "ar": "LiveCodes"
+      },
+      "summary": {
+        "en": "Write and run code in the browser, in 90+ languages.",
+        "ar": "اكتب الشيفرة وشغّلها في المتصفح بأكثر من 90 لغة برمجة."
+      },
+      "category": "developers",
+      "kind": "hosted",
+      "source": "https://github.com/live-codes/livecodes",
+      "license": "MIT",
+      "version": "v49",
+      "updated": "2026-10-17",
+      "icon": "/tool-icons/livecodes.png"
+    },
+    {
+      "id": "minipaint",
+      "path": "/minipaint/",
+      "name": {
+        "en": "miniPaint",
+        "ar": "miniPaint"
+      },
+      "summary": {
+        "en": "Edit photos in the browser: crop, layers, filters and text.",
+        "ar": "حرّر صورك في المتصفح: قصّ وطبقات ومؤثرات ونصوص."
+      },
+      "category": "images",
+      "kind": "source",
+      "source": "https://github.com/viliusle/miniPaint",
+      "license": "MIT",
+      "version": "v4.14.3",
+      "updated": "2026-10-17",
+      "icon": "/tool-icons/minipaint.png"
+    },
+    {
+      "id": "rawgraphs",
+      "path": "/rawgraphs/",
+      "name": {
+        "en": "RAWGraphs",
+        "ar": "RAWGraphs"
+      },
+      "summary": {
+        "en": "Paste a table and get a chart ready for a paper or a slide.",
+        "ar": "الصق جدولك واحصل على رسم بياني جاهز لبحثك أو عرضك التقديمي."
+      },
+      "category": "students",
+      "kind": "source",
+      "source": "https://github.com/rawgraphs/rawgraphs-app",
+      "license": "Apache-2.0",
+      "version": "v2.1.0",
+      "updated": "2026-10-17",
+      "icon": "/tool-icons/rawgraphs.png"
+    },
+    {
+      "id": "speed-test",
+      "path": "/speed-test/",
+      "name": {
+        "en": "Internet speed test",
+        "ar": "اختبار سرعة الإنترنت"
+      },
+      "summary": {
+        "en": "Measure your internet speed to a nearby server and to a server abroad, and see the gap.",
+        "ar": "قِس سرعة الإنترنت لديك مع خادم قريب ومع خادم خارج البلد، واعرف الفرق بينهما."
+      },
+      "category": "everyday",
+      "kind": "ours",
+      "source": "https://github.com/fnx-tech/fnx-tools",
+      "license": "AGPL-3.0-only",
+      "version": "0.1.0",
+      "updated": "2026-12-21",
+      "icon": "/tool-icons/speed-test.svg"
+    },
+    {
+      "id": "squoosh",
+      "path": "/squoosh/",
+      "name": {
+        "en": "Squoosh",
+        "ar": "Squoosh"
+      },
+      "summary": {
+        "en": "Make images smaller, resize them and change their format, without upload.",
+        "ar": "صغّر حجم صورك وغيّر أبعادها وصيغتها دون رفعها إلى أي خادم."
+      },
+      "category": "images",
+      "kind": "source",
+      "source": "https://github.com/GoogleChromeLabs/squoosh",
+      "license": "Apache-2.0",
+      "version": "2024-08-19-e8d35e0",
+      "updated": "2026-10-17",
+      "icon": "/tool-icons/squoosh.png"
+    },
+    {
+      "id": "svgomg",
+      "path": "/svgomg/",
+      "name": {
+        "en": "SVGOMG",
+        "ar": "SVGOMG"
+      },
+      "summary": {
+        "en": "Make SVG files smaller for websites.",
+        "ar": "صغّر حجم ملفات SVG لتناسب المواقع."
+      },
+      "category": "images",
+      "kind": "source",
+      "source": "https://github.com/jakearchibald/svgomg",
+      "license": "MIT",
+      "version": "1.17.0",
+      "updated": "2026-10-17",
+      "icon": "/tool-icons/svgomg.png"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": {
+    "en": "Show a Google Sheet in an exam calendar widget",
+    "ar": "اعرض جدول بيانات Google في بطاقة جدول الامتحانات"
+  },
+  "description": {
+    "en": "Step by step: keep your exam list in a Google Sheet, publish it with a short Apps Script, test the ready-made widget with it, and add it to your fnx.tools home screen.",
+    "ar": "خطوة بخطوة: احتفظ بقائمة امتحاناتك في جدول بيانات Google، وانشرها ببرنامج Apps Script قصير، وجرّب البطاقة الجاهزة بها، ثم أضفها إلى شاشتك الرئيسية في fnx.tools."
+  },
+  "ready": true,
+  "checked": "2026-12-25",
+  "outside": ["sheets.google.com", "github.com", "raw.githubusercontent.com", "fnx-tech.github.io"],
+  "others": ["github-file", "back4app"],
+  "route": {
+    "en": "A drawing of the way: your exam list in a Google Sheet goes through the sheet's script to the exam calendar on your fnx.tools page.",
+    "ar": "رسم للطريق: قائمة امتحاناتك في جدول بيانات Google تمرّ عبر البرنامج المضاف إليه، ثم تصل إلى جدول الامتحانات في صفحتك على fnx.tools."
+  }
+}

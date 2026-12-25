@@ -1,0 +1,43 @@
+# One folder per endpoint. Deploy this folder as public_html/api/.
+Options -Indexes
+DirectoryIndex index.php
+# Without this, /api/visitor is answered with a 301 to /api/visitor/ before the rewrite below runs, and that redirect carries no CORS header.
+DirectorySlash Off
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  # Cache-Control comes from PHP alone (Response::send): a header added here would go out beside PHP's own.
+</IfModule>
+
+# Apache checks `Require` before a rewrite, and the host's own 403 page for it shows the file path, so it applies only where rewriting is off.
+RewriteEngine On
+RewriteRule (^|/)(config|config\.sample)\.php$ - [F,L]
+RewriteRule (^|/)schema\.sql$ - [F,L]
+RewriteRule \.part$ - [F,L]
+
+<IfModule !mod_rewrite.c>
+<FilesMatch "^(config|config\.sample)\.php$|^schema\.sql$|\.part$">
+  Require all denied
+</FilesMatch>
+</IfModule>
+
+# Apache may hide the Authorization header from PHP (backup uses it).
+SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1
+
+# Never served: helpers, tests, the data folder, cron and import scripts, sample files, SQL.
+RewriteRule ^(lib|tests|data)(/|$) - [F,L]
+RewriteRule ^admin/lib\.php$ - [F,L]
+RewriteRule (^|/)(cron|import|validate)\.php$ - [F,L]
+RewriteRule \.(sql|sample\.php|md|json|part)$ - [F,L]
+
+# /api/prices -> prices/index.php, and so on.
+RewriteRule ^(prices|visitor|page-info|announcements|usage)/?$ $1/index.php [L,QSA]
+# Admin has sub-paths (/admin/code, /admin/enter, /admin/logout); its index.php reads the path itself.
+RewriteRule ^admin(/.*)?$ admin/index.php [L,QSA]
+# Backup has sub-paths (/backup/code, /backup/snapshots/<id>); its index.php reads the path itself.
+RewriteRule ^backup(/.*)?$ backup/index.php [L,QSA]
+
+# Anything else is a missing page.
+RewriteRule ^(?!.*/index\.php$) - [R=404,L]
+
+# This file cannot switch off the host's access log; do that in the hosting panel (see README).

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fenix-brand="fenix">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title.en}} | fnx.tools</title>
+    <meta name="description" content="{{description.en}}" />
+    <link rel="canonical" href="https://fnx.tools/learn/{{slug}}/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="fnx.tools" />
+    <meta property="og:title" content="{{title.en}}" />
+    <meta property="og:description" content="{{description.en}}" />
+    <meta property="og:url" content="https://fnx.tools/learn/{{slug}}/" />
+    <meta property="og:image" content="https://fnx.tools/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 16x16" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#090e1f" />
+    <link rel="stylesheet" href="/learn/learn.css" />
+    <script type="module" src="/learn/learn.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="home" href="/">fnx.tools</a>
+      <nav class="switch" aria-label="Language / اللغة" hidden>
+        <button type="button" lang="en" data-lang-button="en" aria-pressed="true">English</button>
+        <button type="button" lang="ar" data-lang-button="ar" aria-pressed="false">العربية</button>
+      </nav>
+    </header>
+    <main>
+      <section class="lang" lang="en" dir="ltr" data-lang="en" data-title="{{title.en}} | fnx.tools">
+        <div class="hero">
+          <div class="hero-in">
+            <h1>{{title.en}}</h1>
+            {{route.en}}
+          </div>
+        </div>
+        <div class="text">
+          {{body.en}}
+          {{others.en}}
+          <p class="checked">Steps last checked on <bdi dir="ltr">{{checked}}</bdi></p>
+        </div>
+      </section>
+      <template data-lang-template>
+        <section class="lang" lang="ar" dir="rtl" data-lang="ar" data-title="{{title.ar}} | fnx.tools">
+          <div class="hero">
+            <div class="hero-in">
+              <h1>{{title.ar}}</h1>
+              {{route.ar}}
+            </div>
+          </div>
+          <div class="text">
+            {{body.ar}}
+            {{others.ar}}
+            <p class="checked">آخر مراجعة لهذه الخطوات: <bdi dir="ltr">{{checked}}</bdi></p>
+          </div>
+        </section>
+      </template>
+    </main>
+    <p class="sr-only" id="learn-status" role="status" aria-live="polite"></p>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "card.prices.name": "الأسعار",
+  "card.prices.description": "الدولار والذهب وأهم العملات الرقمية",
+  "card.prices.dollar": "الدولار",
+  "card.prices.per100": "لكل 100 دولار",
+  "card.prices.iqd": "د.ع",
+  "card.prices.gold": "الذهب",
+  "card.prices.per-mithqal": "للمثقال",
+  "card.prices.k21": "عيار 21",
+  "card.prices.k18": "عيار 18",
+  "card.prices.coins": "العملات الرقمية",
+  "card.prices.change": "التغيّر خلال 24 ساعة",
+  "card.prices.sources-more": "مصادر أخرى: {n}",
+  "card.prices.updated": "آخر تحديث {when}",
+  "card.prices.failed": "تعذّر التحديث",
+  "card.prices.unavailable": "الأسعار غير متاحة الآن",
+  "card.prices.loading": "جارٍ تحميل الأسعار",
+  "card.prices.chart.title": "آخر 30 يومًا",
+  "card.prices.chart.loading": "جارٍ تحميل الرسم البياني",
+  "card.prices.menu.refresh": "تحديث"
+}

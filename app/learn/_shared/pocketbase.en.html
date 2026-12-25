@@ -1,0 +1,54 @@
+<li id="pb-folder">
+  <p><strong>Make the PocketBase recipe.</strong> PocketBase has no official Docker image, so you build your own from a short recipe. Make a new folder called <code>pocketbase</code>. Inside it make a text file named exactly <code>Dockerfile</code> (no <code>.txt</code> at the end) and paste this text into it.</p>
+  <pre class="code"><code>FROM alpine:latest
+
+ARG PB_VERSION=0.40.6
+
+RUN apk add --no-cache unzip ca-certificates
+
+RUN case "$(uname -m)" in x86_64) ARCH=amd64 ;; aarch64) ARCH=arm64 ;; *) echo "Unsupported CPU: $(uname -m)"; exit 1 ;; esac \
+    && wget -O /tmp/pb.zip "https://github.com/pocketbase/pocketbase/releases/download/v${PB_VERSION}/pocketbase_${PB_VERSION}_linux_${ARCH}.zip" \
+    && unzip /tmp/pb.zip -d /pb/ \
+    && rm /tmp/pb.zip
+
+EXPOSE 8080
+
+CMD ["/pb/pocketbase", "serve", "--http=0.0.0.0:8080"]</code></pre>
+  <p>The same recipe works on both Intel/AMD and ARM machines: the recipe checks the machine and downloads the matching PocketBase file by itself.</p>
+  <p class="see"><strong>What you should see:</strong> a folder <code>pocketbase</code> that holds one file called <code>Dockerfile</code>.</p>
+</li>
+<li id="pb-build">
+  <p><strong>Build the image.</strong> Open a terminal inside the <code>pocketbase</code> folder and run:</p>
+  <pre class="code"><code>docker build -t pocketbase .</code></pre>
+  <p class="see"><strong>What you should see:</strong> Docker downloads Alpine and PocketBase, then the last lines say the image was built and named <code>pocketbase</code>.</p>
+</li>
+<li id="pb-run">
+  <p><strong>Start PocketBase.</strong> First make a private network where your containers can find each other by name:</p>
+  <pre class="code"><code>docker network create fnx-net</code></pre>
+  <p>Then start PocketBase. The <code>-v pb_data:/pb/pb_data</code> part keeps all your data in a Docker volume outside the container, so stopping, removing or updating the container loses nothing.</p>
+  <pre class="code"><code>docker run -d --name pocketbase --restart unless-stopped --network fnx-net -p 127.0.0.1:8090:8080 -v pb_data:/pb/pb_data pocketbase</code></pre>
+  <p class="see"><strong>What you should see:</strong> a long container id. Running <code>docker ps</code> lists a container named <code>pocketbase</code> with the status <code>Up</code>.</p>
+</li>
+<li id="pb-admin">
+  <p><strong>Make the admin account.</strong> Run the command below, with your own email and a long password in place of the two examples.</p>
+  <pre class="code"><code>docker exec pocketbase /pb/pocketbase superuser create you@example.com CHANGE-THIS-PASSWORD</code></pre>
+  <p>Then open <code>http://127.0.0.1:8090/_/</code> in your browser and sign in with that email and password.</p>
+  <p class="see"><strong>What you should see:</strong> the command reports that the superuser was created, and the browser shows the PocketBase admin screen.</p>
+</li>
+<li id="pb-collection">
+  <p><strong>Make the <code>exams</code> collection.</strong> In the admin screen, make a new collection of the type <strong>Base</strong> and name it exactly <code>exams</code>. Add four fields, named exactly like this:</p>
+  <ul>
+    <li><code>course</code>, type text</li>
+    <li><code>date</code>, type date</li>
+    <li><code>time</code>, type text (for example <code>09:00</code>)</li>
+    <li><code>hall</code>, type text</li>
+  </ul>
+  <p>Save the collection, then add one row to try it: course <code>Course 1</code>, date <code>2030-01-15</code>, time <code>09:00</code>, hall <code>Hall 1</code>.</p>
+  <p class="see"><strong>What you should see:</strong> the collection <code>exams</code> in the list of collections, with your row in it.</p>
+</li>
+<li id="pb-rules">
+  <p><strong>Let everyone read, only you write.</strong> Open the rules of the <code>exams</code> collection. PocketBase has five: <strong>List</strong>, <strong>View</strong>, <strong>Create</strong>, <strong>Update</strong> and <strong>Delete</strong>. Make the <strong>List</strong> rule and the <strong>View</strong> rule empty (an empty rule means anyone, guests included). Leave <strong>Create</strong>, <strong>Update</strong> and <strong>Delete</strong> locked (a locked rule means superusers only). Save.</p>
+  <p>Test it: open a private browser window and go to this address.</p>
+  <pre class="code"><code>http://127.0.0.1:8090/api/collections/exams/records</code></pre>
+  <p class="see"><strong>What you should see:</strong> plain text with the words <code>items</code>, <code>page</code>, <code>perPage</code>, <code>totalItems</code> and <code>totalPages</code> in it (in that order, with <code>items</code> first), and your row inside <code>items</code>. An error saying you are not allowed means the List rule is still locked.</p>
+</li>

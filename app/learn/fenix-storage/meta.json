@@ -1,0 +1,18 @@
+{
+  "title": {
+    "en": "Keep your exam list in a Fenix Space",
+    "ar": "احتفظ بقائمة امتحاناتك في مساحة فينيكس"
+  },
+  "description": {
+    "en": "Step by step: ask Fenix for a Space, keep your exam list in it, test the ready-made widget with its read address and key, and add it to your fnx.tools home screen.",
+    "ar": "خطوة بخطوة: اطلب مساحة من فينيكس، واحتفظ بقائمة امتحاناتك فيها، وجرّب البطاقة الجاهزة بعنوان القراءة ومفتاحه، ثم أضفها إلى شاشتك الرئيسية في fnx.tools."
+  },
+  "ready": true,
+  "checked": "2026-12-25",
+  "outside": ["github.com", "raw.githubusercontent.com", "fnx-tech.github.io"],
+  "others": ["google-sheets", "github-file"],
+  "route": {
+    "en": "A drawing of the way: your exam list in your Fenix Space, read with its read key, goes to the exam calendar on your fnx.tools page.",
+    "ar": "رسم للطريق: قائمة امتحاناتك في مساحتك لدى فينيكس، تُقرأ بمفتاح القراءة، ثم تصل إلى جدول الامتحانات في صفحتك على fnx.tools."
+  }
+}

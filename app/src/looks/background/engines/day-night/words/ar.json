@@ -1,0 +1,16 @@
+{
+  "name": "الليل والنهار",
+  "description": "مشهد تتبدّل سماؤه مع ساعات يومك.",
+  "scenes": "المشاهد",
+  "scene.garden": "الحديقة",
+  "scene.astrolabe": "الإسطرلاب",
+  "scene.tigris": "دجلة",
+  "scene.bauhaus": "باوهاوس",
+  "scene.ukiyo": "جبال الضباب",
+  "scene.dunes": "الكثبان",
+  "scene.city": "أضواء المدينة",
+  "scene.aurora": "الشفق القطبي",
+  "timeline": "وقت اليوم",
+  "sceneBy": "المشهد من تصميم",
+  "sceneAuthor": "fnx.tools"
+}

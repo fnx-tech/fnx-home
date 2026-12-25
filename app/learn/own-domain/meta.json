@@ -1,0 +1,18 @@
+{
+  "title": {
+    "en": "Keep your widget's data on your own domain",
+    "ar": "احفظ بيانات بطاقتك على نطاقك الخاص"
+  },
+  "description": {
+    "en": "Buy a domain for about $10 a year, put it on Cloudflare, and serve your exam list from your own machine with PocketBase and a Cloudflare Tunnel, all in Docker.",
+    "ar": "اشترِ نطاقا بنحو 10 دولارات في السنة، وأضفه إلى Cloudflare، وقدّم جدول امتحاناتك من جهازك عبر PocketBase ونفق Cloudflare، وكل ذلك داخل Docker."
+  },
+  "ready": true,
+  "checked": "2026-12-25",
+  "outside": ["docs.docker.com", "developers.cloudflare.com", "www.cloudflare.com", "pocketbase.io", "github.com", "fnx-tech.github.io"],
+  "others": ["free-tunnel"],
+  "route": {
+    "en": "A drawing of the way: your exam list, kept in a container on your own machine, goes out through a tunnel to the address on your own domain, and from there to the exam calendar on your fnx.tools page.",
+    "ar": "رسم للطريق: قائمة امتحاناتك، المحفوظة في حاوية على جهازك، تخرج عبر نفق إلى عنوان على نطاقك، ومنه إلى جدول الامتحانات في صفحتك على fnx.tools."
+  }
+}

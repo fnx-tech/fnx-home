@@ -1,0 +1,96 @@
+<p>ستحفظ جدول امتحانات بطاقتك على جهازك أنت، وتعطيه عنوانا على نطاق تملكه، مثل <bdi><code>exams.example.com</code></bdi>. يعمل الخادم (<bdi>PocketBase</bdi>) وبرنامج النفق (<bdi>Cloudflare Tunnel</bdi>) كلٌّ في حاوية <bdi>Docker</bdi> خاصة به، فيبقيان معزولين عن بقية جهازك. ولا تفتح شيئا في الموجّه، لأن النفق يتصل إلى الخارج فقط.</p>
+<p>تحتاج إلى جهاز يبقى مشغّلا كلما استُخدمت البطاقة، وبطاقة دفع لشراء النطاق، ونحو ساعة من الوقت.</p>
+
+<ol class="steps">
+  <li id="buy-domain">
+    <p><strong>اشترِ نطاقا.</strong> اختر أي مسجّل نطاقات (<bdi>domain registrar</bdi>) تريده واشترِ نطاقا. يكلّف نطاق <bdi><code>.com</code></bdi> من نحو 12 دولارا في السنة، ويختلف السعر بحسب الامتداد (مثل <bdi><code>.com</code></bdi>) وبحسب المسجّل، فاقرأ السعر قبل الدفع.</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> رسالة تأكيد على بريدك من المسجّل، والنطاق ظاهر في حسابك لديه.</p>
+  </li>
+  <li id="cf-add">
+    <p><strong>أضف النطاق إلى <bdi>Cloudflare</bdi>.</strong> أنشئ حسابا في <bdi>Cloudflare</bdi> وسجّل الدخول إلى لوحة التحكم. افتح «<bdi>Domains</bdi>» واختر «<bdi>Onboard a domain</bdi>»، واكتب نطاقك بدون <bdi><code>www</code></bdi> (مثل <bdi><code>example.com</code></bdi>)، واختر طريقة إضافة سجلات <bdi>DNS</bdi>، ثم اضغط «<bdi>Continue</bdi>» واختر خطة. صفحة <bdi>Cloudflare</bdi> الخاصة بهذه الخطوة هي <a href="https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/"><bdi>Full setup</bdi></a>.</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> يعرض <bdi>Cloudflare</bdi> خادمَي أسماء (<bdi>nameservers</bdi>)، أي عنوانين، ويبقيان ظاهرين في صفحة «<bdi>Overview</bdi>» الخاصة بالنطاق. انسخ العنوانين.</p>
+  </li>
+  <li id="cf-nameservers">
+    <p><strong>وجّه النطاق إلى <bdi>Cloudflare</bdi>.</strong> ارجع إلى المسجّل. إذا كان <bdi>DNSSEC</bdi> مفعّلا فعطّله أولا. احذف خوادم الأسماء القديمة وأضف خادمَي <bdi>Cloudflare</bdi> كما ظهرا لك تماما.</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> لا يبقى عند المسجّل غير خادمَي أسماء <bdi>Cloudflare</bdi>.</p>
+  </li>
+  <li id="cf-active">
+    <p><strong>انتظر حتى يصبح النطاق <bdi>Active</bdi> في <bdi>Cloudflare</bdi>.</strong> قد يستغرق ذلك حتى 24 ساعة، وغالبا أقل بكثير. يمكنك التحقق من نافذة الأوامر (استبدل <bdi><code>example.com</code></bdi> بنطاقك):</p>
+    <pre class="code"><code>dig ns example.com @1.1.1.1</code></pre>
+    <p>وفي ويندوز، حيث لا يوجد <bdi><code>dig</code></bdi> عادة، استخدم هذا الأمر بدلا منه:</p>
+    <pre class="code"><code>nslookup -type=ns example.com 1.1.1.1</code></pre>
+    <p class="see"><strong>ما يجب أن تراه:</strong> رسالة تفعيل من <bdi>Cloudflare</bdi> على بريدك، والحالة «<bdi>Active</bdi>» في صفحة «<bdi>Domains</bdi>». وأثناء الانتظار تظهر عبارة «<bdi>Pending Nameserver Update</bdi>»، وهذا طبيعي.</p>
+  </li>
+  {{shared:docker}}
+  {{shared:pocketbase}}
+  <li id="tunnel-create">
+    <p><strong>أنشئ النفق.</strong> في لوحة <bdi>Cloudflare</bdi> افتح «<bdi>Networking</bdi>» ثم «<bdi>Tunnels</bdi>»، واضغط «<bdi>Create a tunnel</bdi>». اختر له اسما (مثل <bdi><code>exams</code></bdi>) واضغط «<bdi>Create Tunnel</bdi>». صفحة <bdi>Cloudflare</bdi> الخاصة بهذه الخطوة هي <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/"><bdi>Create a remotely-managed tunnel</bdi></a>.</p>
+    <p>عن التكلفة: الأنفاق مشمولة في خطة <bdi>Zero Trust</bdi> «<bdi>Free</bdi>» (بدون مقابل، حتى 50 مستخدما، حسب <a href="https://www.cloudflare.com/plans/zero-trust-services/">صفحة خطط <bdi>Cloudflare</bdi></a>). ولا تذكر تلك الصفحة هل تلزم بطاقة دفع، فإن طلبتها <bdi>Cloudflare</bdi> منك فاقرأ ما ستحاسبك عليه قبل إدخالها.</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> شاشة تطلب منك اختيار نظام التشغيل، وتعرض أمر تثبيت يحتوي على رمز النفق (<bdi>token</bdi>) الخاص بك.</p>
+  </li>
+  <li id="tunnel-run">
+    <p><strong>شغّل النفق في حاويته الخاصة.</strong> اختر <bdi>Docker</bdi> في تلك الشاشة إن ظهر بين الخيارات. لا تنفّذ الأمر الذي تعرضه <bdi>Cloudflare</bdi>، بل نفّذ الأمر التالي. البرنامج هو نفسه، أي الصورة <bdi><code>cloudflare/cloudflared</code></bdi> على <bdi>Docker Hub</bdi>، لكن يجب أن تنضم الحاوية إلى شبكة <bdi><code>fnx-net</code></bdi> التي أنشأتها في خطوة <bdi>PocketBase</bdi>، وإلا لن يجد النفق الحاوية المسمّاة <bdi><code>pocketbase</code></bdi>. انسخ رمزك أنت، وهو النص الطويل الذي يلي <bdi><code>--token</code></bdi> في الأمر الذي تعرضه <bdi>Cloudflare</bdi>، وضعه بدل <bdi><code>PASTE_YOUR_TOKEN</code></bdi>:</p>
+    <pre class="code"><code>docker run -d --name cloudflared --restart unless-stopped --network fnx-net cloudflare/cloudflared tunnel --no-autoupdate run --token PASTE_YOUR_TOKEN</code></pre>
+    <p>يجب أن يستطيع الجهاز الوصول إلى <bdi>Cloudflare</bdi> عبر المنفذ 7844 في الاتجاه الخارج. ولا تحتاج إلى فتح أي منفذ في الاتجاه الداخل.</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> تظهر في شاشة <bdi>Cloudflare</bdi> الكلمة «<bdi>connected</bdi>» بجانب النفق. اضغط «<bdi>Continue</bdi>».</p>
+  </li>
+  <li id="tunnel-route">
+    <p><strong>أعطِ النفق اسما على نطاقك.</strong> اختر النفق وافتح تبويب «<bdi>Routes</bdi>» واضغط «<bdi>Add route</bdi>». اختر «<bdi>Published application</bdi>». اكتب النطاق الفرعي <bdi><code>exams</code></bdi>، واختر نطاقك من القائمة «<bdi>Domain</bdi>»، وفي الحقل «<bdi>Service URL</bdi>» اكتب عنوان حاوية <bdi>PocketBase</bdi> على الشبكة المشتركة:</p>
+    <pre class="code"><code>http://pocketbase:8080</code></pre>
+    <p>ثم اضغط «<bdi>Add route</bdi>».</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> المسار <bdi><code>exams.example.com</code></bdi> (على نطاقك أنت) في قائمة «<bdi>Routes</bdi>» الخاصة بالنفق.</p>
+  </li>
+  <li id="tunnel-check">
+    <p><strong>تحقق من العنوان عبر <bdi>https</bdi>.</strong> افتح العنوان التالي في نافذة تصفح خاص، وضع نطاقك أنت:</p>
+    <pre class="code"><code>https://exams.example.com/api/collections/exams/records</code></pre>
+    <p class="see"><strong>ما يجب أن تراه:</strong> النص نفسه الذي رأيته في خطوة قواعد <bdi>PocketBase</bdi> (<bdi><code>items</code></bdi> و<bdi><code>page</code></bdi> و<bdi><code>perPage</code></bdi> و<bdi><code>totalItems</code></bdi> و<bdi><code>totalPages</code></bdi>)، لكنه الآن على نطاقك أنت، وفي شريط العنوان رمز القفل.</p>
+  </li>
+  <li id="widget-declare">
+    <p><strong>أدرج العنوان في البطاقة.</strong> لا يحق للبطاقة الاتصال إلا بالعناوين المدرجة فيها، لذلك افعل هذا قبل أن تعطيها أي بيانات. افتح <a href="https://github.com/fnx-tech/fnx-home-widget-examples">مستودع الأمثلة</a> على <bdi>GitHub</bdi>، ثم المجلد <bdi><code>exam-calendar-own-domain</code></bdi>، ثم المجلد <bdi><code>dist</code></bdi> بداخله، ونزّل الملف <bdi><code>widget.js</code></bdi> إلى جهازك. افتحه في محرر نصوص عادي (لا في برنامج معالجة نصوص). سطره الأول طويل جدا ويبدأ بـ <bdi><code>/*! fnx-widget</code></bdi>. وتعديل <bdi><code>widget.json</code></bdi> لا يغيّر شيئا في الملف الذي نزّلته، لذلك عدّل <bdi><code>widget.js</code></bdi>. ابحث في سطره الأول عن هذا النص بالضبط:</p>
+    <pre class="code"><code>"address":"https://exams.example.com"</code></pre>
+    <p>واستبدل العنوان الذي بين علامتي التنصيص الثانيتين بعنوان نطاقك (العنوان وحده، بدون أي مسار بعده). مثال:</p>
+    <pre class="code"><code>"address":"https://exams.mysite.org"</code></pre>
+    <p>احفظ الملف بالاسم نفسه. لا تغيّر شيئا آخر، وأبقِ السطر الأول سطرا واحدا.</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> ما زال السطر الأول يبدأ بـ <bdi><code>/*! fnx-widget</code></bdi> وينتهي بـ <bdi><code>*/</code></bdi>، وفيه عنوانك، ولم يعد فيه العنوان التجريبي <bdi><code>https://exams.example.com</code></bdi>.</p>
+  </li>
+  <li id="test-widget">
+    <p><strong>افتح البطاقة في صفحة الاختبار.</strong> افتح <a href="https://fnx-tech.github.io/fnx-home-widgets/test-page/index.html">صفحة اختبار البطاقات</a> (يرد رابطها في <a href="https://fnx-tech.github.io/fnx-home-widgets/rulebook/pages/ar.html">كتاب قواعد البطاقات</a>) وأسقط ملف <bdi><code>widget.js</code></bdi> الذي عدّلته على الصندوق المكتوب فيه «أسقط ملفات بطاقتك هنا، أو اخترها».</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> تظهر البطاقة بكل الأحجام التي تقدّمها، وفيها العبارة «افتح الإعدادات وأدخل عنوان البيانات لعرض الامتحانات.» لأنها لم تستلم بيانات بعد. وتُعرض نتائج الفحص تحت عنوان «الفحوص».</p>
+    <figure class="shot shot-test-page"><picture><source media="(max-width: 30rem) and (prefers-color-scheme: dark)" srcset="/learn/_shared/shots/test-page-narrow-ar-dark.webp" width="428" height="162" /><source media="(max-width: 30rem)" srcset="/learn/_shared/shots/test-page-narrow-ar-light.webp" width="428" height="162" /><source media="(prefers-color-scheme: dark)" srcset="/learn/_shared/shots/test-page-ar-dark.webp" /><img src="/learn/_shared/shots/test-page-ar-light.webp" alt="صفحة اختبار البطاقات تعرض جدول الامتحانات بأحجامه، وفي كلٍّ منها: «افتح الإعدادات وأدخل عنوان البيانات لعرض الامتحانات.»" width="672" height="274" loading="lazy" decoding="async" /></picture></figure>
+  </li>
+  <li id="test-settings">
+    <p><strong>زوّد البطاقة ببياناتك في صفحة الاختبار.</strong> في البطاقة افتح «الإعدادات» (<bdi>Settings</bdi>)، واكتب عنوان السجلات من <a href="#tunnel-check">خطوة فحص العنوان</a> في الحقل «عنوان البيانات» (<bdi>Data address</bdi>)، ثم اضغط «حفظ» (<bdi>Save</bdi>). هذا هو عنوان السجلات كاملا، لذلك ينتهي بـ <bdi><code>/api/collections/exams/records</code></bdi>.</p>
+    <p class="see"><strong>ما يجب أن تراه:</strong> بعد لحظات تعرض البطاقة السجل <bdi><code>Course 1</code></bdi>. وهي تُخفي الامتحانات التي مضى تاريخها، فاستخدم تاريخا في المستقبل. تحتفظ صفحة الاختبار بهذه الإعدادات إلى أن تعيد تحميلها فقط.</p>
+  </li>
+  <li id="add-home">
+    <p><strong>أضف البطاقة إلى <bdi>fnx.tools</bdi> الخاص بك.</strong> افتح <bdi>fnx.tools</bdi> واضغط «تعديل الترتيب» ثم «إضافة بطاقة»، واختر تبويب «المتجر». اختر «إضافة من ملف» وحدّد الملف <bdi><code>widget.js</code></bdi> الذي عدّلته. لا تستخدم «إضافة من رابط»: فالرابط يعطيك الملف بدون عنوانك. اطّلع على صانع البطاقة والعناوين التي تتصل بها، واضغط «إضافة». أغلق النافذة واضغط «تعديل الترتيب» مرة أخرى للإنهاء. ثم افتح إعدادات البطاقة وأدخل القيمة نفسها التي أدخلتها في <a href="#test-settings">خطوة صفحة الاختبار</a>، واضغط «حفظ» (<bdi>Save</bdi>).</p>
+    <figure class="shot shot-store"><picture><source media="(max-width: 30rem) and (prefers-color-scheme: dark)" srcset="/learn/_shared/shots/store-narrow-ar-dark.webp" width="400" height="330" /><source media="(max-width: 30rem)" srcset="/learn/_shared/shots/store-narrow-ar-light.webp" width="400" height="330" /><source media="(prefers-color-scheme: dark)" srcset="/learn/_shared/shots/store-ar-dark.webp" /><img src="/learn/_shared/shots/store-ar-light.webp" alt="نافذة «إضافة بطاقة» في fnx.tools وفيها تبويب «المتجر» مفتوحًا، مع «إضافة من رابط» و«إضافة من ملف» و«إظهار البطاقات التجريبية»." width="640" height="328" loading="lazy" decoding="async" /></picture></figure>
+    <p class="see"><strong>ما يجب أن تراه:</strong> تظهر البطاقة على شاشتك الرئيسية وتعرض امتحاناتك.</p>
+  </li>
+</ol>
+
+<h2>إبقاء الخدمة تعمل</h2>
+<ul>
+  <li>يجب أن يبقى الجهاز مشغّلا و<bdi>Docker</bdi> يعمل كلما استُخدمت البطاقة. والخيار <bdi><code>--restart unless-stopped</code></bdi> في الأوامر يعيد تشغيل الحاويتين بعد إعادة تشغيل <bdi>Docker</bdi>.</li>
+  <li>بياناتك محفوظة في وحدة التخزين <bdi><code>pb_data</code></bdi> في <bdi>Docker</bdi>، وهي على هذا الجهاز وليست داخل الحاوية.</li>
+  <li>النسخ الاحتياطي: أوقف <bdi>PocketBase</bdi>، وانسخ مجلد بياناته إلى مجلد خاص بك، ثم شغّله من جديد. وصفحة <bdi>PocketBase</bdi> الخاصة بهذا الموضوع هي <a href="https://pocketbase.io/docs/going-to-production/"><bdi>Going to production</bdi></a>.
+    <pre class="code"><code>docker stop pocketbase</code></pre>
+    <pre class="code"><code>docker cp pocketbase:/pb/pb_data ./pb_data-backup</code></pre>
+    <pre class="code"><code>docker start pocketbase</code></pre>
+  </li>
+  <li>تحديث <bdi>PocketBase</bdi>: في ملف <bdi><code>Dockerfile</code></bdi> غيّر الرقم بعد <bdi><code>PB_VERSION=</code></bdi> إلى رقم الإصدار الأحدث، ثم ابنِ الصورة من جديد واستبدل الحاوية. وتحتفظ وحدة التخزين ببياناتك.
+    <pre class="code"><code>docker build -t pocketbase .</code></pre>
+    <pre class="code"><code>docker stop pocketbase</code></pre>
+    <pre class="code"><code>docker rm pocketbase</code></pre>
+    ثم نفّذ من جديد أمر <bdi><code>docker run</code></bdi> الوارد في خطوة <bdi>PocketBase</bdi>.
+  </li>
+</ul>
+
+<h2>إذا لم تعمل</h2>
+<ul>
+  <li><strong>لا تظهر كلمة <bdi>connected</bdi> بجانب النفق.</strong> نفّذ <bdi><code>docker ps</code></bdi>: يجب أن تكون الحاويتان <bdi><code>pocketbase</code></bdi> و<bdi><code>cloudflared</code></bdi> بحالة <bdi><code>Up</code></bdi>. وتأكد أن الجهاز يصل إلى <bdi>Cloudflare</bdi> عبر المنفذ 7844 في الاتجاه الخارج، وأنك لصقت الرمز كاملا.</li>
+  <li><strong>لا يُفتح العنوان إطلاقا.</strong> ربما لم يصبح النطاق <bdi>Active</bdi> بعد (تظهر في <bdi>Cloudflare</bdi> عبارة «<bdi>Pending Nameserver Update</bdi>»)، أو أن «<bdi>Service URL</bdi>» في المسار لا يطابق اسم الحاوية <bdi><code>pocketbase</code></bdi> والمنفذ <bdi><code>8080</code></bdi>.</li>
+  <li><strong>يظهر خطأ يفيد بأنك غير مسموح لك.</strong> قاعدة «<bdi>List</bdi>» في مجموعة <bdi><code>exams</code></bdi> ما زالت مقفلة. اجعلها فارغة.</li>
+  <li><strong>تقول البطاقة إنها لم تستطع تحميل الامتحانات.</strong> يجب أن يكون <bdi>Data address</bdi> عنوان السجلات كاملا، وأن يكون عنوان نطاقك (بدون مسار) مكتوبا في السطر الأول من ملف <bdi><code>widget.js</code></bdi> الذي أضفته (<a href="#widget-declare">انظر الخطوة</a>).</li>
+  <li><strong>لا تعرض البطاقة شيئا.</strong> هي تُخفي الامتحانات التي مضى تاريخها، فأضف سجلا بتاريخ في المستقبل.</li>
+</ul>

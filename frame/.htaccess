@@ -1,0 +1,57 @@
+# fnx.tools/widgets/: plain files for the homepage to download (store.json, <id>/<version>.js, react-<version>.js, <id>/<version>.svg).
+# The homepage fetches them from its own address, so no cross-origin answer is given: the sealed frame (origin "null") never fetches them itself.
+
+AddDefaultCharset UTF-8
+AddType application/javascript .js
+AddType application/json .json
+AddType image/svg+xml .svg
+
+# Apache's own 403 page prints the file path on this host, so a refused name gets a bare 403 from a rewrite, ahead of any other rule.
+# Apache checks `Require` before a rewrite, and the host's own 403 page for it shows the file path, so it applies only where rewriting is off.
+RewriteEngine On
+RewriteRule (^|/)\. - [F,L]
+
+<IfModule !mod_rewrite.c>
+# The upload tool's list of sent files is never served.
+<Files ".fnx-upload.json">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</Files>
+
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+
+  # An icon opened as a page runs no script: it is a picture, never a document.
+  <FilesMatch "\.svg$">
+    Header always set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+  </FilesMatch>
+
+  # The list changes whenever a widget is published or withdrawn: keep it a few minutes, then ask again.
+  <Files "store.json">
+    Header always set Cache-Control "public, max-age=300, must-revalidate"
+  </Files>
+
+  # A version's file never changes after it is published (its fingerprint is in store.json).
+  # Not `always`: a "not found" answer for a name that is published later must not be kept for a year.
+  <FilesMatch "^(\d+\.\d+\.\d+\.js|\d+\.\d+\.\d+\.svg|react-\d+\.\d+(\.\d+)?\.js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+Options -Indexes

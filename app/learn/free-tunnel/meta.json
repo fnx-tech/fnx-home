@@ -1,0 +1,18 @@
+{
+  "title": {
+    "en": "Keep your widget's data on your own machine with a free tunnel",
+    "ar": "احفظ بيانات بطاقتك على جهازك عبر نفق مجاني"
+  },
+  "description": {
+    "en": "Serve your exam list from your own machine with PocketBase in Docker, and make it reachable from the internet for free with Tailscale Funnel, without buying a domain.",
+    "ar": "قدّم جدول امتحاناتك من جهازك عبر PocketBase داخل Docker، واجعله متاحا على الإنترنت مجانا بواسطة Tailscale Funnel، دون شراء نطاق."
+  },
+  "ready": true,
+  "checked": "2026-12-25",
+  "outside": ["docs.docker.com", "tailscale.com", "pocketbase.io", "github.com", "fnx-tech.github.io"],
+  "others": ["own-domain"],
+  "route": {
+    "en": "A drawing of the way: your exam list, kept in a container on your own machine, goes out through a free tunnel to the exam calendar on your fnx.tools page.",
+    "ar": "رسم للطريق: قائمة امتحاناتك، المحفوظة في حاوية على جهازك، تخرج عبر نفق مجاني إلى جدول الامتحانات في صفحتك على fnx.tools."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "card.prices.name": "Prices",
+  "card.prices.description": "The dollar, gold and the top coins",
+  "card.prices.dollar": "Dollar",
+  "card.prices.per100": "per 100 USD",
+  "card.prices.iqd": "IQD",
+  "card.prices.gold": "Gold",
+  "card.prices.per-mithqal": "per mithqal",
+  "card.prices.k21": "21 karat",
+  "card.prices.k18": "18 karat",
+  "card.prices.coins": "Coins",
+  "card.prices.change": "Change over 24 hours",
+  "card.prices.sources-more": "{n} more sources",
+  "card.prices.updated": "Updated {when}",
+  "card.prices.failed": "Could not update",
+  "card.prices.unavailable": "Prices are not available right now",
+  "card.prices.loading": "Loading the prices",
+  "card.prices.chart.title": "Last 30 days",
+  "card.prices.chart.loading": "Loading the graph",
+  "card.prices.menu.refresh": "Refresh"
+}

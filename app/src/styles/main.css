@@ -1,0 +1,27 @@
+@layer theme, base, components, utilities;
+
+@import "@fenix/ui/contract.css" layer(utilities);
+@import "@fenix/ui/brands/fenix.css" layer(utilities);
+/* The style (soft by default) is not imported here: src/looks/style loads the picked one only (FT-N2). */
+@import "@fenix/ui/features/anchor-grid.css" layer(utilities);
+@import "@fenix/ui/features/card-surface.css" layer(utilities);
+@import "@fenix/ui/features/grid-carousel.css" layer(utilities);
+@import "@fenix/ui/features/sonner.css" layer(utilities);
+@import "@fenix/ui/features/text-effect.css" layer(utilities);
+
+@import "@fenix/ui/fenix-fonts.css";
+
+@import "tailwindcss";
+@import "@fenix/ui/tailwind.css";
+
+/* Portalled parts (sheets, dialogs, popovers) sit outside the page's text-colour container, so body carries the Fenix foreground. */
+@layer base {
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+
+  body {
+    color: rgb(var(--foreground));
+  }
+}

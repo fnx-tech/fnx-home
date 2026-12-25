@@ -1,0 +1,18 @@
+{
+  "title": {
+    "en": "Make your own widget and add it to the store",
+    "ar": "اصنع بطاقتك الخاصة وأضفها إلى المتجر"
+  },
+  "description": {
+    "en": "Step by step on the GitHub website, with nothing installed: copy the starter widget into your own repository, change its words and code, and open a pull request that adds it to the widget store.",
+    "ar": "خطوة بخطوة على موقع GitHub ودون تثبيت أي شيء: انسخ البطاقة الجاهزة إلى مستودعك، وغيّر نصوصها وشيفرتها، ثم افتح طلب دمج يضيفها إلى متجر البطاقات."
+  },
+  "ready": true,
+  "checked": "2026-12-25",
+  "outside": ["github.com"],
+  "others": ["github-file", "google-sheets"],
+  "route": {
+    "en": "A drawing of the way: the starter widget becomes your own repository, you edit it, a pull request adds it to the widget store, and from the store it can be added to any fnx.tools page.",
+    "ar": "رسم للطريق: تصبح البطاقة الجاهزة مستودعك الخاص، فتعدّلها، ثم يضيفها طلب دمج إلى متجر البطاقات، ومن المتجر يمكن إضافتها إلى أي صفحة على fnx.tools."
+  }
+}

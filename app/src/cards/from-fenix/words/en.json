@@ -1,0 +1,16 @@
+{
+  "card.from-fenix.name": "From Fenix",
+  "card.from-fenix.description": "News and notes from the Fenix team",
+  "card.from-fenix.new": "New",
+  "card.from-fenix.pinned": "Pinned",
+  "card.from-fenix.read-more": "Read more",
+  "card.from-fenix.mark-read": "Mark all as read",
+  "card.from-fenix.empty": "Nothing new",
+  "card.from-fenix.empty-hint": "Announcements from Fenix appear here.",
+  "card.from-fenix.updated": "Updated {when}",
+  "card.from-fenix.failed": "Could not update",
+  "card.from-fenix.unavailable": "Announcements are not available right now",
+  "card.from-fenix.loading": "Loading the announcements",
+  "card.from-fenix.menu.refresh": "Refresh",
+  "card.from-fenix.menu.mark-read": "Mark all as read"
+}

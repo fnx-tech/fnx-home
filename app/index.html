@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>fnx.tools: free online tools</title>
+    <meta
+      name="description"
+      content="Free online tools for documents, images, developers and everyday tasks, with a search box and cards for the tools you use most."
+    />
+    <link rel="canonical" href="https://fnx.tools/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="fnx.tools" />
+    <meta property="og:title" content="fnx.tools: free online tools" />
+    <meta
+      property="og:description"
+      content="Free online tools for documents, images, developers and everyday tasks, with a search box and cards for the tools you use most."
+    />
+    <meta property="og:url" content="https://fnx.tools/" />
+    <meta property="og:image" content="https://fnx.tools/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The fnx.tools logo and name" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebSite","name":"fnx.tools","url":"https://fnx.tools/","inLanguage":["en","ar"]}
+    </script>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 16x16" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#992211" />
+    <script src="/first-paint.js"></script>
+    <style>
+      html {
+        background: linear-gradient(oklch(0.64 0.13 240), oklch(0.9 0.04 215)) fixed;
+      }
+      html.dark {
+        background: linear-gradient(oklch(0.17 0.035 270), oklch(0.26 0.045 265)) fixed;
+      }
+      #first-paint {
+        position: fixed;
+        inset-block-start: 12px;
+        inset-inline: 16px;
+        display: none;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      .first-home #first-paint {
+        display: flex;
+      }
+      #first-paint i {
+        height: 36px;
+        border-radius: 12px;
+        background: rgb(255 255 255 / 0.85);
+      }
+      .dark #first-paint i {
+        background: rgb(32 28 28 / 0.8);
+      }
+      #first-paint i:first-child {
+        width: 112px;
+      }
+      #first-paint i:last-child {
+        width: 168px;
+      }
+      body:has(#root main > *) #first-paint {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="first-paint" aria-hidden="true"><i></i><i></i></div>
+    <div id="root"><!--seo:tools--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

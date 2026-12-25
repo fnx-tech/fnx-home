@@ -1,0 +1,16 @@
+{
+  "card.from-fenix.name": "من فينيكس",
+  "card.from-fenix.description": "أخبار وملاحظات من فريق فينيكس",
+  "card.from-fenix.new": "جديد",
+  "card.from-fenix.pinned": "مثبّت",
+  "card.from-fenix.read-more": "اقرأ المزيد",
+  "card.from-fenix.mark-read": "تعليم الكل كمقروء",
+  "card.from-fenix.empty": "لا جديد",
+  "card.from-fenix.empty-hint": "تظهر هنا إعلانات فينيكس.",
+  "card.from-fenix.updated": "آخر تحديث {when}",
+  "card.from-fenix.failed": "تعذّر التحديث",
+  "card.from-fenix.unavailable": "الإعلانات غير متاحة الآن",
+  "card.from-fenix.loading": "جارٍ تحميل الإعلانات",
+  "card.from-fenix.menu.refresh": "تحديث",
+  "card.from-fenix.menu.mark-read": "تعليم الكل كمقروء"
+}

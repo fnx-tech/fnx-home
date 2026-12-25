@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>fnx.tools</title>
+    <meta name="color-scheme" content="light dark" />
+    <style>
+      body { font: 16px system-ui, sans-serif; margin: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+      h1 { font-size: 18px; margin: 0; }
+      p { margin: 0; line-height: 1.5; }
+      button { align-self: flex-start; font: inherit; padding: 8px 16px; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h1 data-i18n="allowTitle"></h1>
+    <p data-i18n="allowText"></p>
+    <button id="allow" data-i18n="allowButton"></button>
+    <p id="done" data-i18n="allowDone" hidden></p>
+    <script src="allow.js"></script>
+  </body>
+</html>

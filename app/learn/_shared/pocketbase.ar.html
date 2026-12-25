@@ -1,0 +1,54 @@
+<li id="pb-folder">
+  <p><strong>أنشئ ملف <bdi>Dockerfile</bdi> لـ <bdi>PocketBase</bdi>.</strong> لا توجد صورة <bdi>Docker</bdi> رسمية لـ <bdi>PocketBase</bdi>، لذلك تبني صورتك بنفسك من ملف <bdi>Dockerfile</bdi> قصير. أنشئ مجلدا جديدا باسم <bdi><code>pocketbase</code></bdi>. وداخله أنشئ ملفا نصيا اسمه بالضبط <bdi><code>Dockerfile</code></bdi> (بلا <bdi><code>.txt</code></bdi> في آخره) والصق فيه النص التالي.</p>
+  <pre class="code"><code>FROM alpine:latest
+
+ARG PB_VERSION=0.40.6
+
+RUN apk add --no-cache unzip ca-certificates
+
+RUN case "$(uname -m)" in x86_64) ARCH=amd64 ;; aarch64) ARCH=arm64 ;; *) echo "Unsupported CPU: $(uname -m)"; exit 1 ;; esac \
+    && wget -O /tmp/pb.zip "https://github.com/pocketbase/pocketbase/releases/download/v${PB_VERSION}/pocketbase_${PB_VERSION}_linux_${ARCH}.zip" \
+    && unzip /tmp/pb.zip -d /pb/ \
+    && rm /tmp/pb.zip
+
+EXPOSE 8080
+
+CMD ["/pb/pocketbase", "serve", "--http=0.0.0.0:8080"]</code></pre>
+  <p>الملف نفسه يعمل على أجهزة <bdi>Intel/AMD</bdi> وعلى أجهزة <bdi>ARM</bdi>: يفحص الملف جهازك وينزّل ملف <bdi>PocketBase</bdi> المناسب له تلقائيا.</p>
+  <p class="see"><strong>ما يجب أن تراه:</strong> مجلد <bdi><code>pocketbase</code></bdi> فيه ملف واحد اسمه <bdi><code>Dockerfile</code></bdi>.</p>
+</li>
+<li id="pb-build">
+  <p><strong>ابنِ الصورة.</strong> افتح نافذة الأوامر داخل مجلد <bdi><code>pocketbase</code></bdi> ونفّذ:</p>
+  <pre class="code"><code>docker build -t pocketbase .</code></pre>
+  <p class="see"><strong>ما يجب أن تراه:</strong> ينزّل <bdi>Docker</bdi> نظام <bdi>Alpine</bdi> و<bdi>PocketBase</bdi>، وتقول الأسطر الأخيرة إن الصورة بُنيت وسُمّيت <bdi><code>pocketbase</code></bdi>.</p>
+</li>
+<li id="pb-run">
+  <p><strong>شغّل <bdi>PocketBase</bdi>.</strong> أنشئ أولا شبكة خاصة تتعرف فيها الحاويات على بعضها بالاسم:</p>
+  <pre class="code"><code>docker network create fnx-net</code></pre>
+  <p>ثم شغّل <bdi>PocketBase</bdi>. الجزء <bdi><code>-v pb_data:/pb/pb_data</code></bdi> يحفظ بياناتك كلها في وحدة تخزين (<bdi>volume</bdi>) خارج الحاوية، فلا يضيع منها شيء عند إيقاف الحاوية أو حذفها أو تحديثها.</p>
+  <pre class="code"><code>docker run -d --name pocketbase --restart unless-stopped --network fnx-net -p 127.0.0.1:8090:8080 -v pb_data:/pb/pb_data pocketbase</code></pre>
+  <p class="see"><strong>ما يجب أن تراه:</strong> رقم تعريف طويل للحاوية. وعند تنفيذ <bdi><code>docker ps</code></bdi> تظهر حاوية اسمها <bdi><code>pocketbase</code></bdi> وحالتها <bdi><code>Up</code></bdi>.</p>
+</li>
+<li id="pb-admin">
+  <p><strong>أنشئ حساب المشرف.</strong> نفّذ الأمر التالي، واستبدل بالبريد وكلمة المرور المكتوبين مثالا بريدك أنت وكلمة مرور طويلة.</p>
+  <pre class="code"><code>docker exec pocketbase /pb/pocketbase superuser create you@example.com CHANGE-THIS-PASSWORD</code></pre>
+  <p>ثم افتح <bdi><code>http://127.0.0.1:8090/_/</code></bdi> في المتصفح وسجّل الدخول بهذا البريد وكلمة المرور.</p>
+  <p class="see"><strong>ما يجب أن تراه:</strong> يؤكد الأمر إنشاء حساب المشرف العام (<bdi>superuser</bdi>)، وتظهر في المتصفح شاشة إدارة <bdi>PocketBase</bdi>.</p>
+</li>
+<li id="pb-collection">
+  <p><strong>أنشئ مجموعة <bdi><code>exams</code></bdi>.</strong> في شاشة الإدارة أنشئ مجموعة جديدة من النوع «<bdi>Base</bdi>» واسمها بالضبط <bdi><code>exams</code></bdi>. أضف أربعة حقول بهذه الأسماء بالضبط:</p>
+  <ul>
+    <li><bdi><code>course</code></bdi>، من نوع نص (<bdi>text</bdi>)</li>
+    <li><bdi><code>date</code></bdi>، من نوع تاريخ (<bdi>date</bdi>)</li>
+    <li><bdi><code>time</code></bdi>، من نوع نص (<bdi>text</bdi>)، مثل <bdi><code>09:00</code></bdi></li>
+    <li><bdi><code>hall</code></bdi>، من نوع نص (<bdi>text</bdi>)</li>
+  </ul>
+  <p>احفظ المجموعة، ثم أضف سجلا واحدا للتجربة: المقرر <bdi><code>Course 1</code></bdi>، والتاريخ <bdi><code>2030-01-15</code></bdi>، والوقت <bdi><code>09:00</code></bdi>، والقاعة <bdi><code>Hall 1</code></bdi>.</p>
+  <p class="see"><strong>ما يجب أن تراه:</strong> المجموعة <bdi><code>exams</code></bdi> في قائمة المجموعات، وفيها سجلك.</p>
+</li>
+<li id="pb-rules">
+  <p><strong>القراءة للجميع والكتابة لك وحدك.</strong> افتح قواعد مجموعة <bdi><code>exams</code></bdi>. فيها خمس قواعد في <bdi>PocketBase</bdi>: «<bdi>List</bdi>» و«<bdi>View</bdi>» و«<bdi>Create</bdi>» و«<bdi>Update</bdi>» و«<bdi>Delete</bdi>». اجعل القاعدتين «<bdi>List</bdi>» و«<bdi>View</bdi>» فارغتين (القاعدة الفارغة تعني أن الوصول مفتوح للجميع حتى الزوار). واترك «<bdi>Create</bdi>» و«<bdi>Update</bdi>» و«<bdi>Delete</bdi>» مقفلة (القاعدة المقفلة تعني أن الوصول للمشرفين العامين فقط). ثم احفظ.</p>
+  <p>جرّب ذلك: افتح نافذة تصفح خاص وانتقل إلى العنوان التالي.</p>
+  <pre class="code"><code>http://127.0.0.1:8090/api/collections/exams/records</code></pre>
+  <p class="see"><strong>ما يجب أن تراه:</strong> نصا عاديا تظهر فيه الكلمات <bdi><code>items</code></bdi> و<bdi><code>page</code></bdi> و<bdi><code>perPage</code></bdi> و<bdi><code>totalItems</code></bdi> و<bdi><code>totalPages</code></bdi> (بهذا الترتيب، و<bdi><code>items</code></bdi> أولا)، وسجلك داخل <bdi><code>items</code></bdi>. وإذا ظهر خطأ يفيد بأنك غير مسموح لك فقاعدة «<bdi>List</bdi>» ما زالت مقفلة.</p>
+</li>

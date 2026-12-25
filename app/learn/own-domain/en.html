@@ -1,0 +1,96 @@
+<p>You will keep the exam list of your widget on your own machine, and give it an address on a domain you own, such as <code>exams.example.com</code>. The server (PocketBase) and the tunnel program (Cloudflare Tunnel) each run in their own Docker container, so they stay apart from the rest of your machine. Nothing is opened on your router: the tunnel only connects outward.</p>
+<p>You need a machine that stays on whenever the widget is used, a card to buy the domain, and about an hour.</p>
+
+<ol class="steps">
+  <li id="buy-domain">
+    <p><strong>Buy a domain.</strong> Choose any domain registrar you like and buy a domain. A <code>.com</code> domain costs from about $12 a year; the price depends on the ending (<code>.com</code> and so on) and the registrar, so read it before you pay.</p>
+    <p class="see"><strong>What you should see:</strong> a confirmation email from the registrar, and the domain in your registrar account.</p>
+  </li>
+  <li id="cf-add">
+    <p><strong>Add the domain to Cloudflare.</strong> Make a Cloudflare account and sign in to its dashboard. Open <strong>Domains</strong>, choose <strong>Onboard a domain</strong>, type your domain without <code>www</code> (for example <code>example.com</code>), choose how to add the DNS records, press <strong>Continue</strong> and pick a plan. Cloudflare's own page for this step is <a href="https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/">Full setup</a>.</p>
+    <p class="see"><strong>What you should see:</strong> Cloudflare shows two nameservers (two addresses). They also stay on the <strong>Overview</strong> page of the domain. Copy both.</p>
+  </li>
+  <li id="cf-nameservers">
+    <p><strong>Point the domain at Cloudflare.</strong> Go back to your registrar. If DNSSEC is on, turn it off first. Remove the old nameservers and add the two Cloudflare nameservers exactly as shown.</p>
+    <p class="see"><strong>What you should see:</strong> the registrar lists only the two Cloudflare nameservers.</p>
+  </li>
+  <li id="cf-active">
+    <p><strong>Wait until Cloudflare says Active.</strong> This can take up to 24 hours, often much less. You can check from a terminal (replace <code>example.com</code> with your domain):</p>
+    <pre class="code"><code>dig ns example.com @1.1.1.1</code></pre>
+    <p>On Windows, where <code>dig</code> is not installed, use this instead:</p>
+    <pre class="code"><code>nslookup -type=ns example.com 1.1.1.1</code></pre>
+    <p class="see"><strong>What you should see:</strong> an activation email from Cloudflare, and the status <strong>Active</strong> on the <strong>Domains</strong> page. While it waits, the page says <strong>Pending Nameserver Update</strong>; that is normal.</p>
+  </li>
+  {{shared:docker}}
+  {{shared:pocketbase}}
+  <li id="tunnel-create">
+    <p><strong>Make the tunnel.</strong> In the Cloudflare dashboard open <strong>Networking</strong>, then <strong>Tunnels</strong>, then press <strong>Create a tunnel</strong>. Give it a name (for example <code>exams</code>) and press <strong>Create Tunnel</strong>. Cloudflare's page for this is <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/">Create a remotely-managed tunnel</a>.</p>
+    <p>About cost: tunnels are included in the Zero Trust <strong>Free</strong> plan ($0, up to 50 users, <a href="https://www.cloudflare.com/plans/zero-trust-services/">Cloudflare's plans page</a>). That page does not say whether a payment card is needed, so if Cloudflare asks for one, read what it will charge before you enter it.</p>
+    <p class="see"><strong>What you should see:</strong> a screen that asks you to choose your operating system and shows an install command that contains your tunnel's token.</p>
+  </li>
+  <li id="tunnel-run">
+    <p><strong>Run the tunnel in its own container.</strong> Choose Docker on that screen if it is offered. Do not run the command Cloudflare shows; run the one below instead. The program is the same, the image <code>cloudflare/cloudflared</code> on Docker Hub, but the container must join the <code>fnx-net</code> network from the PocketBase step. Without that, the tunnel cannot find the container named <code>pocketbase</code>. Copy your own token, the long text after <code>--token</code> in the command Cloudflare shows, and put it in place of <code>PASTE_YOUR_TOKEN</code>:</p>
+    <pre class="code"><code>docker run -d --name cloudflared --restart unless-stopped --network fnx-net cloudflare/cloudflared tunnel --no-autoupdate run --token PASTE_YOUR_TOKEN</code></pre>
+    <p>The machine must be able to reach Cloudflare on port 7844 going out. No port needs to be opened coming in.</p>
+    <p class="see"><strong>What you should see:</strong> on the Cloudflare screen the tunnel shows <strong>connected</strong>. Press <strong>Continue</strong>.</p>
+  </li>
+  <li id="tunnel-route">
+    <p><strong>Give the tunnel a name on your domain.</strong> Select the tunnel, open its <strong>Routes</strong> tab and press <strong>Add route</strong>. Choose <strong>Published application</strong>. Type the subdomain <code>exams</code>, pick your domain under <strong>Domain</strong>, and as the <strong>Service URL</strong> enter the address of the PocketBase container on the shared network:</p>
+    <pre class="code"><code>http://pocketbase:8080</code></pre>
+    <p>Press <strong>Add route</strong>.</p>
+    <p class="see"><strong>What you should see:</strong> the route <code>exams.example.com</code> (with your own domain) listed under the tunnel's <strong>Routes</strong>.</p>
+  </li>
+  <li id="tunnel-check">
+    <p><strong>Check the address over https.</strong> In a private browser window open this address, with your own domain:</p>
+    <pre class="code"><code>https://exams.example.com/api/collections/exams/records</code></pre>
+    <p class="see"><strong>What you should see:</strong> the same text as in the PocketBase rules step (<code>items</code>, <code>page</code>, <code>perPage</code>, <code>totalItems</code>, <code>totalPages</code>), now on your own domain, with a padlock in the address bar.</p>
+  </li>
+  <li id="widget-declare">
+    <p><strong>Put your address into the widget.</strong> The widget may only contact addresses it lists, so do this before you give it any data. Open the <a href="https://github.com/fnx-tech/fnx-home-widget-examples">examples repository</a> on GitHub, open the folder <code>exam-calendar-own-domain</code>, then its folder <code>dist</code>, and download the file <code>widget.js</code> to your computer. Open it in a plain text editor (not a word processor). Its first line is very long and starts with <code>/*! fnx-widget</code>. Editing <code>widget.json</code> would change nothing in the file you downloaded, so edit <code>widget.js</code>. In its first line find exactly this text:</p>
+    <pre class="code"><code>"address":"https://exams.example.com"</code></pre>
+    <p>Replace the address between the second pair of quotes with the address of your domain (the address only, with no path after it). For example:</p>
+    <pre class="code"><code>"address":"https://exams.mysite.org"</code></pre>
+    <p>Save the file under the same name. Change nothing else, and keep the first line as one line.</p>
+    <p class="see"><strong>What you should see:</strong> the first line still starts with <code>/*! fnx-widget</code> and ends with <code>*/</code>, it contains your address, and the placeholder <code>https://exams.example.com</code> is gone.</p>
+  </li>
+  <li id="test-widget">
+    <p><strong>Open the widget on the test page.</strong> Open the <a href="https://fnx-tech.github.io/fnx-home-widgets/test-page/index.html">widget test page</a> (the <a href="https://fnx-tech.github.io/fnx-home-widgets/rulebook/pages/en.html">widget rulebook</a> links to it) and drop your edited <code>widget.js</code> on the box that says "Drop your widget files here, or choose them".</p>
+    <p class="see"><strong>What you should see:</strong> the widget appears at each size it offers. It says "Open Settings and enter the data address to show the exams." because it has no data yet. The test page lists its checks under "Checks".</p>
+    <figure class="shot shot-test-page"><picture><source media="(max-width: 30rem) and (prefers-color-scheme: dark)" srcset="/learn/_shared/shots/test-page-narrow-en-dark.webp" width="420" height="162" /><source media="(max-width: 30rem)" srcset="/learn/_shared/shots/test-page-narrow-en-light.webp" width="420" height="162" /><source media="(prefers-color-scheme: dark)" srcset="/learn/_shared/shots/test-page-en-dark.webp" /><img src="/learn/_shared/shots/test-page-en-light.webp" alt="The widget test page showing the exam calendar at its sizes, each saying &quot;Open Settings and enter the data address to show the exams.&quot;" width="664" height="274" loading="lazy" decoding="async" /></picture></figure>
+  </li>
+  <li id="test-settings">
+    <p><strong>Give the widget your data on the test page.</strong> In the widget, open "Settings", type the records address from <a href="#tunnel-check">the address check step</a> into "Data address", and click "Save". It is the whole records address, so it ends with <code>/api/collections/exams/records</code>.</p>
+    <p class="see"><strong>What you should see:</strong> after a moment the widget lists your row <code>Course 1</code>. It hides exams whose date has passed, so use a date in the future. The test page keeps these settings only until you reload it.</p>
+  </li>
+  <li id="add-home">
+    <p><strong>Add the widget to your own fnx.tools.</strong> Open fnx.tools, click "Edit layout", then "Add a widget", and choose the "Store" tab. Choose "Add from file" and pick the edited <code>widget.js</code>. Do not use "Add from link": the link would give you the file without your address. See who made the widget and which addresses it contacts, and click "Add". Close the window and click "Edit layout" again to finish. Then open the widget's Settings, enter the same value as in <a href="#test-settings">the step on the test page</a>, and click "Save".</p>
+    <figure class="shot shot-store"><picture><source media="(max-width: 30rem) and (prefers-color-scheme: dark)" srcset="/learn/_shared/shots/store-narrow-en-dark.webp" width="400" height="330" /><source media="(max-width: 30rem)" srcset="/learn/_shared/shots/store-narrow-en-light.webp" width="400" height="330" /><source media="(prefers-color-scheme: dark)" srcset="/learn/_shared/shots/store-en-dark.webp" /><img src="/learn/_shared/shots/store-en-light.webp" alt="The Add a widget window on fnx.tools with the Store tab open, showing Add from link, Add from file and Show Beta widgets." width="640" height="328" loading="lazy" decoding="async" /></picture></figure>
+    <p class="see"><strong>What you should see:</strong> the widget is on your home screen and lists your exams.</p>
+  </li>
+</ol>
+
+<h2>Keeping it running</h2>
+<ul>
+  <li>The machine must be on, and Docker running, whenever the widget is used. The <code>--restart unless-stopped</code> in the commands starts both containers again after a restart of Docker.</li>
+  <li>Your data is in the Docker volume <code>pb_data</code>, which lives on this machine, not inside the container.</li>
+  <li>Back up: stop PocketBase, copy its data folder out to your own folder, and start it again. PocketBase's own page on this is <a href="https://pocketbase.io/docs/going-to-production/">Going to production</a>.
+    <pre class="code"><code>docker stop pocketbase</code></pre>
+    <pre class="code"><code>docker cp pocketbase:/pb/pb_data ./pb_data-backup</code></pre>
+    <pre class="code"><code>docker start pocketbase</code></pre>
+  </li>
+  <li>Update PocketBase: in the <code>Dockerfile</code> change the number after <code>PB_VERSION=</code> to the newer version, then build again and replace the container. The volume keeps your data.
+    <pre class="code"><code>docker build -t pocketbase .</code></pre>
+    <pre class="code"><code>docker stop pocketbase</code></pre>
+    <pre class="code"><code>docker rm pocketbase</code></pre>
+    Then run the <code>docker run</code> command from the PocketBase step again.
+  </li>
+</ul>
+
+<h2>If it does not work</h2>
+<ul>
+  <li><strong>The tunnel does not show connected.</strong> Run <code>docker ps</code>: both <code>pocketbase</code> and <code>cloudflared</code> must be <code>Up</code>. Check that the machine can reach Cloudflare on port 7844 going out, and that the token you pasted is the whole token.</li>
+  <li><strong>The address does not open at all.</strong> The domain may not be active yet (Cloudflare says <strong>Pending Nameserver Update</strong>), or the route's <strong>Service URL</strong> does not match the container name <code>pocketbase</code> and port <code>8080</code>.</li>
+  <li><strong>You get an error saying you are not allowed.</strong> The <strong>List</strong> rule of <code>exams</code> is still locked. Make it empty.</li>
+  <li><strong>The widget says the exams could not be loaded.</strong> The Data address must be the whole records address, and the address of your domain (with no path) must be in the first line of the <code>widget.js</code> you added (see <a href="#widget-declare">the step</a>).</li>
+  <li><strong>The widget shows nothing.</strong> It hides exams whose date has passed; add a row with a future date.</li>
+</ul>

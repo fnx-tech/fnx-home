@@ -1,0 +1,6 @@
+{
+  "usage.heading": "Usage counting",
+  "usage.switch": "Count how fnx.tools is used",
+  "usage.what.title": "What we count",
+  "usage.what.body": "Which tool you open and from where, which widgets you add or remove, how the homepage was opened, your language, and whether the extension is installed. A random number made on this device tells one browser from another. It is not tied to your name, email or address, and nothing is sold."
+}

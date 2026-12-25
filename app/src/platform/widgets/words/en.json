@@ -1,0 +1,11 @@
+{
+  "widgetFiles.offline": "Adding a widget needs a connection.",
+  "widgetFiles.download": "The widget could not be downloaded. Try again later.",
+  "widgetFiles.blocked": "The store did not allow the download. Try again later.",
+  "widgetFiles.fingerprint": "The downloaded file is not the one the store listed, so it was not added.",
+  "widgetFiles.storage": "There is not enough room on this device to keep the widget.",
+  "widgetFiles.private.blocked": "That address does not allow it. Download the file and use Add from file.",
+  "widgetFiles.private.tooLarge": "This file is over the 500 KB limit.",
+  "widgetFiles.private.noInfo": "This file does not say who made it or which addresses it contacts, so it cannot be added.",
+  "widgetFiles.private.notHttps": "The link must start with https://."
+}

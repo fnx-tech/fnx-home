@@ -1,0 +1,86 @@
+# The app's three pages are each a copy of index.html with its own head (<page>/index.html); a direct visit or a reload on them must get it, not a 404.
+Options -Indexes
+
+# Apache's own 403 page prints the file path on this host, so a refused name gets a bare 403 from a rewrite, ahead of every other rule.
+# Apache checks `Require` before a rewrite, and the host's own 403 page for it shows the file path, so it applies only where rewriting is off.
+RewriteEngine On
+RewriteBase /
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+# The host's own 403 page prints the file's path on the host. The host asks for that page through these rules, so the request for it gets a bare 403 of ours.
+RewriteCond %{ENV:REDIRECT_STATUS} ^403$
+RewriteRule ^ forbidden.php [L]
+
+# One address for the site: what a visitor saves in the browser belongs to the exact address, so www or http would be a second, empty homepage.
+# The visitor's own scheme is read from Cloudflare's header; the host's variables describe Cloudflare's connection and would loop.
+RewriteCond %{HTTP:CF-Visitor} "scheme\W+http\W" [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://fnx.tools%{REQUEST_URI} [R=301,L]
+
+<IfModule !mod_rewrite.c>
+<FilesMatch "^\.fnx-upload\.json$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+</IfModule>
+
+# Page policy for fnx.tools, the learn pages and the app's pages; /widgets/ and /api/ are other folders with their own .htaccess.
+# script-src keeps 'unsafe-inline' only because a store widget's sealed frame is an `srcdoc` document: it inherits this policy,
+# and its two inline scripts carry a per-frame nonce a fixed header cannot list. The app's own pages have no inline script.
+# The widgets' declared addresses are any https origin, so the page's connect, image, media and font rules allow https: and each
+# frame narrows itself with its own policy (frameDocument.ts).
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} !~ m#^/(widgets|api)/#">
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Header always set X-Frame-Options "DENY"
+    Header always set Permissions-Policy "geolocation=(self), clipboard-write=(self), autoplay=(self), fullscreen=(self), camera=(), microphone=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=(), accelerometer=(), gyroscope=(), magnetometer=()"
+  </If>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000"
+
+  # Cloudflare keeps scripts for hours unless told otherwise. These keep their name from release to release, so they are asked for each time;
+  # a file under /assets/ carries its hash in its name and never changes.
+  <FilesMatch "^(sw\.js|first-paint\.js|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+
+  # Cloudflare leaves a page alone when it is sent with no-transform; otherwise it injects an analytics script that the page policy blocks.
+  # no-cache makes a page asked for again each time, so a release is never shown with the previous index.html.
+  # not-found.php sends its own Cache-Control with it.
+  <FilesMatch "\.html$">
+    Header always merge Cache-Control "no-cache"
+    Header always merge Cache-Control "no-transform"
+  </FilesMatch>
+</IfModule>
+
+# Without this Apache answers /about with a redirect to /about/, an address the page's own canonical does not name.
+DirectorySlash Off
+RewriteRule ^(about|extension|make-home)/?$ $1/index.html [L]
+RewriteRule ^(learn/[^/.]+)$ /$1/ [R=301,L]
+
+# An unknown address gets the app's own page (the start page, status 404). /api/ and /widgets/ keep their plain answers,
+# and a missing file (a script, a style, a picture, anything under /assets/) is never answered with a page.
+# Not ErrorDocument: the host ignores it. The empty REDIRECT_STATUS keeps the host's own error page request out of this rule.
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/(widgets|api|assets)/
+RewriteCond %{REQUEST_URI} !\.(js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|json|webmanifest|woff2?|ttf|otf|mp4|webm|txt|xml)$ [NC]
+RewriteRule ^ not-found.php [L]
+
+# A folder with no page of its own: Apache's 403 for it prints the folder's path on the host.
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html !-f
+RewriteCond %{REQUEST_FILENAME}/index.php !-f
+RewriteRule ^(widgets|api|assets)(/|$) - [R=404,L]
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html !-f
+RewriteCond %{REQUEST_FILENAME}/index.php !-f
+RewriteRule ^ not-found.php [L]
